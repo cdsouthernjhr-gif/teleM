@@ -39,6 +39,13 @@ Calon URL diambil daripada indeks awam iptv-org. Hanya hos milik penyiar atau CD
 
 Bagi saluran v3 selain TVRI dan meWATCH, laman rasmi belum dapat disahkan dari persekitaran pembinaan. Oleh itu `official_url` dibiarkan kosong (tidak diteka).
 
+### Ditambah dalam v4 (diuji 29 Nov 2026)
+
+| Saluran | URL | Keputusan |
+|---|---|---|
+| Sukan RTM | `d25tgymtnqzu8s.cloudfront.net/live/media0/sukan/DASH/sukan.mpd` (CDN RTM) | ONLINE: DASH tanpa DRM; segmen audio, AVC dan HEVC memulangkan 206 tanpa referer atau token |
+| TV6 | `smil:tv6` dan `live/media0/tv6` | Tidak tersedia: chunklist dan manifest 404. Tidak dimasukkan. |
+
 Pemilikan hos CloudFront tidak dapat dibuktikan melalui nama domain. Ia dikenal pasti sebagai CDN pemain rasmi berdasarkan indeks awam. **Kebenaran penyiar untuk penggunaan dalam aplikasi pihak ketiga belum disahkan**, jadi semak terma penyiar sebelum edaran awam.
 
 

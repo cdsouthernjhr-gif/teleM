@@ -1,7 +1,7 @@
 {
-  "database_version": 3,
+  "database_version": 4,
   "min_app_build": 1,
-  "updated_at": "2026-11-15",
+  "updated_at": "2026-11-29",
   "allowed_stream_domains": [
     "cdn.gunadarma.ac.id",
     "d1211whpimeups.cloudfront.net",

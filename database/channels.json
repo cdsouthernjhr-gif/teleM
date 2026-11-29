@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated_at": "2026-11-15",
+  "version": 4,
+  "updated_at": "2026-11-29",
   "schema": "https://github.com/cdsouthernjhr-gif/teleM/blob/main/documentation/DATABASE.md",
   "countries": [
     {
@@ -140,13 +140,13 @@
           "type": "FTA",
           "category": "sports",
           "logo": "",
-          "stream_type": "platform",
-          "stream_url": "",
+          "stream_type": "dash",
+          "stream_url": "https://d25tgymtnqzu8s.cloudfront.net/live/media0/sukan/DASH/sukan.mpd",
           "secondary_url": "",
           "official_url": "https://rtmklik.rtm.gov.my/",
           "official_platform": "RTMKlik",
-          "availability": "unknown",
-          "last_checked": null,
+          "availability": "online",
+          "last_checked": "2026-11-29",
           "enabled": true,
           "geo_allowed": [
             "MY"
@@ -155,7 +155,7 @@
             "my_tv1"
           ],
           "epg_id": "my_sukan_rtm",
-          "verification": "Official platform URL from public sources; no direct stream verified yet.",
+          "verification": "RTM's own CDN (same distribution as TV1/TV2/Okey/Berita). DASH manifest, no ContentProtection (no DRM). Audio + AVC/HEVC segments returned 206 without referer or token.",
           "notes": "Also branded Sukan+; sports rights may limit online streaming."
         },
         {
