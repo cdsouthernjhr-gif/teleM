@@ -9,10 +9,19 @@
 class UrlPolicy {
   UrlPolicy({required List<String> streamDomains, required List<String> officialDomains})
       : _stream = streamDomains.map(_norm).where((d) => d.isNotEmpty).toList(),
-        _official = officialDomains.map(_norm).where((d) => d.isNotEmpty).toList();
+        _official = officialDomains.map(_norm).where((d) => d.isNotEmpty).toList(),
+        anyHttpsHost = false;
+
+  /// Policy for links the user added in "Playlist Saya" (personal use): any
+  /// host, HTTP or HTTPS. Only malformed URLs and non-web schemes are refused.
+  UrlPolicy.userContent()
+      : _stream = const [],
+        _official = const [],
+        anyHttpsHost = true;
 
   final List<String> _stream;
   final List<String> _official;
+  final bool anyHttpsHost;
 
   static String _norm(String d) => d.trim().toLowerCase().replaceAll(RegExp(r'^\*?\.'), '');
 
@@ -36,10 +45,20 @@ class UrlPolicy {
   }
 
   String? streamProblem(String url) {
+    if (anyHttpsHost) return userContentProblem(url);
     final p = basicProblem(url);
     if (p != null) return p;
     final host = Uri.parse(url.trim()).host;
     if (!hostMatches(host, _stream)) return 'domain_not_allowed';
+    return null;
+  }
+
+  /// Checks for user playlist links: http/https with a host.
+  static String? userContentProblem(String url) {
+    if (url.trim().isEmpty) return 'empty';
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null || !uri.hasScheme || uri.host.isEmpty) return 'malformed';
+    if (uri.scheme != 'https' && uri.scheme != 'http') return 'unsupported_scheme';
     return null;
   }
 

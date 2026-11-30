@@ -13,6 +13,8 @@ import '../core/url_policy.dart';
 import '../data/database_repository.dart';
 import '../data/local_store.dart';
 import '../data/models.dart';
+import '../data/playlist_parser.dart';
+import '../data/playlist_store.dart';
 import '../services/geo_service.dart';
 import '../services/logo_cache.dart';
 import '../services/stream_health_checker.dart';
@@ -38,6 +40,9 @@ List<Channel> playableFirst(List<Channel> list) => [
 /// Pseudo "country" tab for favourites.
 const String kFavouritesTab = 'FAV';
 
+/// Pseudo "country" tab for the user's own playlists.
+const String kPlaylistTab = 'PLAYLIST';
+
 class AppState extends ChangeNotifier {
   AppState({
     required this.client,
@@ -47,7 +52,12 @@ class AppState extends ChangeNotifier {
     this.bridge = const PlatformBridge(),
     this.probe = defaultConnectivityProbe,
     this.backgroundTasks = true,
-  }) : geo = GeoService(client: client);
+    PlaylistStore? playlists,
+  })  : geo = GeoService(client: client),
+        playlists = playlists ?? PlaylistStore(cache: MemoryCacheStore(), client: client);
+
+  /// The user's own playlists ("Playlist Saya"), stored only on this device.
+  final PlaylistStore playlists;
 
   final http.Client client;
   final DatabaseRepository repo;
@@ -83,18 +93,100 @@ class AppState extends ChangeNotifier {
         officialDomains: bundle?.config.allowedOfficialDomains ?? const [],
       );
 
-  StreamHealthChecker get checker => StreamHealthChecker(
+  StreamHealthChecker get checker => checkerFor(null);
+
+  bool isUserChannel(Channel c) => c.countryCode == kUserPlaylistCountry;
+
+  /// Database channels must be on an allowlisted host; user playlist links only
+  /// need to be HTTPS (the user chose the source).
+  UrlPolicy policyFor(Channel c) => isUserChannel(c) ? UrlPolicy.userContent() : policy;
+
+  StreamHealthChecker checkerFor(Channel? c) => StreamHealthChecker(
         client: client,
-        policy: policy,
+        policy: c == null ? policy : policyFor(c),
         timeout: Duration(seconds: bundle?.config.healthTimeoutSeconds ?? 10),
       );
 
+  // ---- Playlist Saya -------------------------------------------------------
+
+  List<Channel> playlistChannels(String playlistId) => playlists.byId(playlistId)?.toChannels() ?? const [];
+
+  /// Any channel by id: database channel or user playlist entry.
+  Channel? channelById(String id) {
+    final pid = UserPlaylist.playlistIdOf(id);
+    if (pid != null) {
+      for (final c in playlistChannels(pid)) {
+        if (c.id == id) return c;
+      }
+      return null;
+    }
+    return bundle?.byId(id);
+  }
+
+  Future<PlaylistImportResult> addPlaylist({required String name, String url = '', String text = ''}) async {
+    final r = await playlists.add(name: name, url: url, text: text);
+    notifyListeners();
+    return r;
+  }
+
+  Future<PlaylistImportResult> refreshPlaylist(String id) async {
+    final r = await playlists.refresh(id);
+    notifyListeners();
+    return r;
+  }
+
+  Future<void> editPlaylist(String id, String name, {String? sourceUrl}) async {
+    await playlists.rename(id, name, sourceUrl: sourceUrl);
+    notifyListeners();
+  }
+
+  Future<void> deletePlaylist(String id) async {
+    await playlists.remove(id);
+    notifyListeners();
+  }
+
+  Future<String?> addPlaylistEntry(String id, PlaylistEntry e) async {
+    final r = await playlists.addEntry(id, e);
+    notifyListeners();
+    return r;
+  }
+
+  Future<String?> editPlaylistEntry(String id, int index, PlaylistEntry e) async {
+    final r = await playlists.updateEntry(id, index, e);
+    notifyListeners();
+    return r;
+  }
+
+  Future<void> deletePlaylistEntry(String id, int index) async {
+    await playlists.removeEntry(id, index);
+    notifyListeners();
+  }
+
+  Future<void> runPlaylistHealthCheck(String id) async {
+    if (healthRunning) return;
+    final list = playlistChannels(id);
+    healthRunning = true;
+    healthDone = 0;
+    healthTotal = list.length;
+    notifyListeners();
+    await StreamHealthChecker(client: client, policy: UrlPolicy.userContent()).checkAll(list,
+        userCountry: geoInfo?.countryCode, concurrency: 2, onResult: (cid, r) {
+      health[cid] = r;
+      healthDone++;
+      notifyListeners();
+    });
+    await store.saveHealthResults(health);
+    healthRunning = false;
+    notifyListeners();
+  }
+
   Future<void> init() async {
     bundle = await repo.loadLocal();
+    await playlists.load();
     health = store.healthResults;
     geoInfo = store.geoInfo;
     final saved = store.selectedCountry;
-    if (saved != null && (saved == kFavouritesTab || bundle!.country(saved) != null)) {
+    if (saved != null && (saved == kFavouritesTab || saved == kPlaylistTab || bundle!.country(saved) != null)) {
       selectedCountry = saved;
     } else if (bundle!.countries.isNotEmpty) {
       selectedCountry = bundle!.countries.first.code;
@@ -208,8 +300,9 @@ class AppState extends ChangeNotifier {
     if (b == null) return const [];
     if (selectedCountry == kFavouritesTab) {
       final fav = store.favourites;
-      return fav.map(b.byId).whereType<Channel>().where((c) => c.enabled).toList();
+      return fav.map(channelById).whereType<Channel>().where((c) => c.enabled).toList();
     }
+    if (selectedCountry == kPlaylistTab) return const [];
     return playableFirst(b.channelsFor(selectedCountry, category: selectedCategory));
   }
 
@@ -218,6 +311,11 @@ class AppState extends ChangeNotifier {
     final b = bundle;
     if (b == null) return [current];
     if (selectedCountry == kFavouritesTab && store.isFavourite(current.id)) return visibleChannels;
+    final pid = UserPlaylist.playlistIdOf(current.id);
+    if (pid != null) {
+      final list = playlistChannels(pid);
+      return list.isEmpty ? [current] : list;
+    }
     return playableFirst(b.channelsFor(current.countryCode));
   }
 
@@ -226,7 +324,7 @@ class AppState extends ChangeNotifier {
 
   Channel? get lastChannel {
     final id = store.lastChannel;
-    return id == null ? null : bundle?.byId(id);
+    return id == null ? null : channelById(id);
   }
 
   Future<void> toggleFavourite(String id) async {

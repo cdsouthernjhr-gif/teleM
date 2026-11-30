@@ -60,7 +60,7 @@ class VideoPlayerBackend implements MediaBackend {
     final c = VideoPlayerController.networkUrl(
       Uri.parse(source.url),
       formatHint: hint,
-      httpHeaders: const {'User-Agent': 'MYASEANTV/1.0 (Android; ExoPlayer)'},
+      httpHeaders: {'User-Agent': 'MYASEANTV/1.0 (Android; ExoPlayer)', ...source.headers},
       videoPlayerOptions: VideoPlayerOptions(mixWithOthers: false),
     );
     controller.value = c;

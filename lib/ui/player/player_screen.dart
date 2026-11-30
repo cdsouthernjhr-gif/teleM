@@ -51,10 +51,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _ctrl = PlaybackController(
       backend: _backend,
       policy: app.policy,
+      policyFor: app.policyFor,
       recovery: RecoveryPolicy(
           maxRetriesPerSource: cfg.maxRetriesPerSource, baseDelay: Duration(seconds: cfg.retryBaseSeconds)),
       stallTimeout: Duration(seconds: cfg.stallTimeoutSeconds),
-      diagnose: (c) => app.checker.checkChannel(c, userCountry: app.geoInfo?.countryCode),
+      diagnose: (c) => app.checkerFor(c).checkChannel(c, userCountry: app.geoInfo?.countryCode),
       onPlaybackStarted: (c) => app.recordPlaybackSuccess(c),
     )..addListener(_onCtrl);
     _enterPlayerMode();

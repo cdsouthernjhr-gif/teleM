@@ -51,12 +51,16 @@ class PlaybackController extends ChangeNotifier {
     this.stallTimeout = const Duration(seconds: 20),
     this.diagnose,
     this.onPlaybackStarted,
+    this.policyFor,
   }) {
     backend.onEvent = _onBackendEvent;
   }
 
   final MediaBackend backend;
   final UrlPolicy policy;
+
+  /// Optional per-channel policy (user playlist channels use a different one).
+  final UrlPolicy Function(Channel c)? policyFor;
   final RecoveryPolicy recovery;
   final Duration stallTimeout;
 
@@ -106,7 +110,7 @@ class PlaybackController extends ChangeNotifier {
     _generation++;
     _cancelTimers();
     _channel = c;
-    _sources = buildSources(c, policy);
+    _sources = buildSources(c, policyFor?.call(c) ?? policy);
     _sourceIndex = 0;
     _retries = 0;
     _totalAttempts = 0;

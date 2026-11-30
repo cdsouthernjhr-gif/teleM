@@ -336,6 +336,7 @@ void main() {
 
 class FakeBackend implements MediaBackend {
   final opened = <String>[];
+  Map<String, String> lastHeaders = const {};
   final failUrls = <String>{};
   String failMessage = 'Source error: Response code: 503';
   void Function(BackendEvent e)? cb;
@@ -348,6 +349,7 @@ class FakeBackend implements MediaBackend {
   @override
   Future<void> open(PlaybackSource source) async {
     opened.add(source.url);
+    lastHeaders = source.headers;
     if (failUrls.contains(source.url.split('/').last)) throw Exception(failMessage);
   }
 
