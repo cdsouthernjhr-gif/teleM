@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="12dp">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/channels" android:layout_width="260dp" android:layout_height="match_parent" android:layout_marginEnd="10dp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView style="@style/Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/nav_epg" />
+            <EditText android:id="@+id/search" android:layout_width="260dp" android:layout_height="wrap_content" android:hint="@string/epg_search"
+                android:inputType="text" android:singleLine="true" android:imeOptions="actionSearch" android:textColor="@color/text"
+                android:textColorHint="@color/text_dim" android:background="@drawable/bg_focusable" android:padding="10dp" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/days" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/programs" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center"
+                android:padding="24dp" android:text="@string/no_epg" android:textColor="@color/text_dim" android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

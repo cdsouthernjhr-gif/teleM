@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/poster_w" android:layout_height="wrap_content" android:layout_margin="6dp"
+    android:background="@drawable/bg_focusable" android:focusable="true" android:clickable="true"
+    android:orientation="vertical" android:padding="4dp">
+    <ImageView android:id="@+id/poster" android:layout_width="match_parent" android:layout_height="@dimen/poster_h"
+        android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="2" android:textColor="@color/text" android:textSize="@dimen/text_s" />
+    <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:ellipsize="end" android:singleLine="true" android:textColor="@color/text_dim" android:textSize="11sp" />
+</LinearLayout>

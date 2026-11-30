@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="hours_labels"><item>Off</item><item>6 h</item><item>12 h</item><item>24 h</item><item>48 h</item><item>7 days</item></string-array>
+    <string-array name="hours_values"><item>0</item><item>6</item><item>12</item><item>24</item><item>48</item><item>168</item></string-array>
+    <string-array name="player_labels"><item>Built-in (Media3 ExoPlayer)</item><item>External player app</item></string-array>
+    <string-array name="player_values"><item>media3</item><item>external</item></string-array>
+    <string-array name="buffer_labels"><item>Low (fast start, 2 GB boxes)</item><item>Normal</item><item>High (unstable networks)</item></string-array>
+    <string-array name="buffer_values"><item>low</item><item>normal</item><item>high</item></string-array>
+    <string-array name="decoder_labels"><item>Hardware (recommended)</item><item>Prefer software decoders</item></string-array>
+    <string-array name="decoder_values"><item>hardware</item><item>prefer_software</item></string-array>
+    <string-array name="aspect_labels"><item>Fit</item><item>Fill / stretch</item><item>Zoom / crop</item><item>16:9</item><item>4:3</item></string-array>
+    <string-array name="aspect_values"><item>fit</item><item>fill</item><item>zoom</item><item>16_9</item><item>4_3</item></string-array>
+    <string-array name="timeout_labels"><item>10 s</item><item>20 s</item><item>30 s</item><item>60 s</item></string-array>
+    <string-array name="timeout_values"><item>10</item><item>20</item><item>30</item><item>60</item></string-array>
+    <string-array name="theme_labels"><item>Premium dark</item><item>True black (OLED)</item></string-array>
+    <string-array name="theme_values"><item>dark</item><item>black</item></string-array>
+</resources>

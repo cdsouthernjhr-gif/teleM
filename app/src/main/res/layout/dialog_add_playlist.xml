@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <RadioGroup android:id="@+id/source" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <RadioButton android:id="@+id/src_url" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/src_url" android:textColor="@color/text" />
+            <RadioButton android:id="@+id/src_file" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_file" android:textColor="@color/text" />
+            <RadioButton android:id="@+id/src_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_text" android:textColor="@color/text" />
+            <RadioButton android:id="@+id/src_xtream" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_xtream" android:textColor="@color/text" />
+        </RadioGroup>
+        <EditText android:id="@+id/f_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_name" android:inputType="text" android:textColor="@color/text" android:textColorHint="@color/text_dim" />
+        <EditText android:id="@+id/f_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_url" android:inputType="textUri" android:textColor="@color/text" android:textColorHint="@color/text_dim" />
+        <TextView android:id="@+id/btn_pick" style="@style/Chip" android:layout_marginTop="6dp" android:text="@string/choose_file" android:visibility="gone" />
+        <TextView android:id="@+id/picked" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" android:visibility="gone" />
+        <EditText android:id="@+id/f_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:hint="@string/f_text"
+            android:inputType="textMultiLine" android:minLines="4" android:textColor="@color/text" android:textColorHint="@color/text_dim" android:typeface="monospace" android:visibility="gone" />
+        <EditText android:id="@+id/f_server" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_server" android:inputType="textUri" android:textColor="@color/text" android:textColorHint="@color/text_dim" android:visibility="gone" />
+        <EditText android:id="@+id/f_user" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_username" android:inputType="text" android:textColor="@color/text" android:textColorHint="@color/text_dim" android:visibility="gone" />
+        <EditText android:id="@+id/f_pass" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_password" android:inputType="textPassword" android:textColor="@color/text" android:textColorHint="@color/text_dim" android:visibility="gone" />
+        <EditText android:id="@+id/f_epg" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_epg" android:inputType="textUri" android:textColor="@color/text" android:textColorHint="@color/text_dim" />
+        <TextView android:id="@+id/btn_pick_epg" style="@style/Chip" android:layout_marginTop="4dp" android:text="@string/choose_epg_file" />
+        <EditText android:id="@+id/f_ua" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_ua" android:inputType="text" android:textColor="@color/text" android:textColorHint="@color/text_dim" />
+        <EditText android:id="@+id/f_hours" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/f_refresh_hours" android:inputType="number" android:textColor="@color/text" android:textColorHint="@color/text_dim" />
+        <TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/authorized_note"
+            android:textColor="@color/text_dim" android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

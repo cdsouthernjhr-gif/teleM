@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User-provided playlists may use http://, so cleartext is permitted.
+     The app still PREFERS HTTPS (shown as a warning for http sources).
+     ISRG (Let's Encrypt) roots are ADDED for Android 6.0, which lacks them.
+     Certificate validation is never disabled. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

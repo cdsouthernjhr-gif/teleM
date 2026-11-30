@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 5,
   "countries": [
     {
       "code": "MY",
@@ -24,14 +24,6 @@
       "order": 3,
       "timezone": "Asia/Singapore",
       "logo_folder": "logos/singapore"
-    },
-    {
-      "code": "BN",
-      "name_ms": "Brunei",
-      "name_en": "Brunei",
-      "order": 4,
-      "timezone": "Asia/Brunei",
-      "logo_folder": "logos/brunei"
     }
   ]
 }

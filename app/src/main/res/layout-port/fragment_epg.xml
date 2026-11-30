@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="10dp">
+    <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/epg_search"
+        android:inputType="text" android:singleLine="true" android:textColor="@color/text" android:textColorHint="@color/text_dim"
+        android:background="@drawable/bg_focusable" android:padding="10dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/channels" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="6dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/days" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/programs" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center"
+            android:padding="24dp" android:text="@string/no_epg" android:textColor="@color/text_dim" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
