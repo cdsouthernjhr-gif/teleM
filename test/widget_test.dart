@@ -222,4 +222,70 @@ void main() {
     expect(s.lang, 'en');
     expect(find.text('MANUAL UPDATE'), findsOneWidget);
   });
+
+  testWidgets('Playlist Saya: add by paste, open, play with headers, edit, delete', (t) async {
+    final backend = FakeBackend();
+    PlayerScreen.debugBackendFactory = () => backend;
+    addTearDown(() => PlayerScreen.debugBackendFactory = null);
+    final s = await makeState(realDatabase());
+    await pumpApp(t, s);
+
+    await t.tap(find.textContaining('Playlist Saya'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Belum ada playlist'), findsOneWidget);
+
+    await t.tap(find.byKey(const ValueKey('btn_add_playlist')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('f_pl_name')), 'Senarai Saya');
+    await t.enterText(find.byKey(const ValueKey('f_pl_text')),
+        '#EXTM3U\n#EXTINF:-1 group-title="Berita",Satu\n#EXTVLCOPT:http-referrer=https://ref.example.com/\n'
+        'http://one.example.com/live.m3u8\n#EXTINF:-1,Dua\nhttps://two.example.com/live.m3u8\n'
+        '#EXTINF:-1,Berbayar\n#KODIPROP:inputstream.adaptive.license_key=aa:bb\nhttps://pay.example.com/x.mpd\n');
+    await t.tap(find.byKey(const ValueKey('btn_save_playlist')));
+    await t.pumpAndSettle();
+    final pl = s.playlists.playlists.single;
+    expect(pl.entries.length, 2);
+    expect(find.textContaining('Diimport 2 saluran'), findsOneWidget);
+    expect(find.textContaining('1 dilangkau (DRM)'), findsOneWidget);
+
+    await t.tap(find.byKey(ValueKey('open_${pl.id}')));
+    await t.pumpAndSettle();
+    expect(find.text('Satu'), findsWidgets); // name + monogram tile
+    expect(find.text('Dua'), findsWidgets);
+
+    // Play the http entry; the Referer header from the playlist is kept.
+    await t.tap(find.byKey(const ValueKey('entry_0')));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(PlayerScreen, skipOffstage: false), findsOneWidget);
+    expect(backend.opened.last, 'http://one.example.com/live.m3u8');
+    expect(backend.lastHeaders['Referer'], 'https://ref.example.com/');
+    await t.pump(const Duration(seconds: 6));
+    await back(t, settle: false);
+    await t.pump(const Duration(seconds: 1));
+
+    // Edit entry 1.
+    await t.tap(find.byKey(const ValueKey('edit_entry_1')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('f_ch_name')), 'Dua HD');
+    await t.tap(find.byKey(const ValueKey('btn_save_entry')));
+    await t.pumpAndSettle();
+    expect(s.playlists.playlists.single.entries[1].name, 'Dua HD');
+    expect(find.text('Dua HD'), findsWidgets);
+
+    // Add an entry manually.
+    await t.tap(find.byKey(const ValueKey('btn_add_entry')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('f_ch_name')), 'Tiga');
+    await t.enterText(find.byKey(const ValueKey('f_ch_url')), 'https://three.example.com/3.m3u8');
+    await t.tap(find.byKey(const ValueKey('btn_save_entry')));
+    await t.pumpAndSettle();
+    expect(s.playlists.playlists.single.entries.length, 3);
+
+    // Delete entry 0.
+    await t.tap(find.byKey(const ValueKey('delete_entry_0')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('btn_confirm_delete')));
+    await t.pumpAndSettle();
+    expect(s.playlists.playlists.single.entries.map((e) => e.name), ['Dua HD', 'Tiga']);
+  });
 }

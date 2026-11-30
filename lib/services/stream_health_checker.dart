@@ -99,11 +99,12 @@ class StreamHealthChecker {
     return u.queryParameters.keys.any((k) => keys.contains(k.toLowerCase()));
   }
 
-  Future<_Fetched> _get(Uri uri, {String? range}) async {
+  Future<_Fetched> _get(Uri uri, {String? range, Map<String, String> headers = const {}}) async {
     final req = http.Request('GET', uri)
       ..followRedirects = true
       ..maxRedirects = 5
-      ..headers['User-Agent'] = userAgent;
+      ..headers['User-Agent'] = userAgent
+      ..headers.addAll(headers);
     if (range != null) req.headers['Range'] = range;
     final resp = await client.send(req).timeout(timeout);
     final bytes = <int>[];
@@ -175,7 +176,7 @@ class StreamHealthChecker {
 
   /// Checks one URL. [geoAllowed]/[userCountry] help interpret HTTP 403.
   Future<HealthResult> check(String url, StreamType type,
-      {List<String> geoAllowed = const [], String? userCountry}) async {
+      {List<String> geoAllowed = const [], String? userCountry, Map<String, String> headers = const {}}) async {
     final problem = policy.streamProblem(url);
     if (problem != null) {
       return HealthResult(StreamStatus.unknown, detail: 'rejected_by_policy:$problem');
@@ -183,14 +184,14 @@ class StreamHealthChecker {
     final uri = Uri.parse(url.trim());
     final sw = Stopwatch()..start();
     try {
-      final f = await _get(uri, range: type == StreamType.mp4 ? 'bytes=0-4095' : null);
+      final f = await _get(uri, range: type == StreamType.mp4 ? 'bytes=0-4095' : null, headers: headers);
       final ms = sw.elapsedMilliseconds;
       if (f.code != 200 && f.code != 206) {
         return _classifyHttpError(f, uri, geoAllowed, userCountry, ms);
       }
       switch (type) {
         case StreamType.hls:
-          return await _checkHls(f, geoAllowed, userCountry, sw);
+          return await _checkHls(f, geoAllowed, userCountry, sw, headers);
         case StreamType.dash:
           if (f.body.contains('<MPD')) {
             return HealthResult(StreamStatus.online, httpCode: f.code, detail: 'dash_manifest_ok', latencyMs: ms);
@@ -219,7 +220,8 @@ class StreamHealthChecker {
     }
   }
 
-  Future<HealthResult> _checkHls(_Fetched f, List<String> geoAllowed, String? userCountry, Stopwatch sw) async {
+  Future<HealthResult> _checkHls(_Fetched f, List<String> geoAllowed, String? userCountry, Stopwatch sw,
+      [Map<String, String> headers = const {}]) async {
     if (!isHlsPlaylist(f.body)) {
       return HealthResult(_looksGeo(f) ? StreamStatus.geoRestricted : StreamStatus.unknown,
           httpCode: f.code, detail: 'not_an_hls_playlist', latencyMs: sw.elapsedMilliseconds);
@@ -231,7 +233,7 @@ class StreamHealthChecker {
         return HealthResult(StreamStatus.unknown, httpCode: f.code, detail: 'master_without_variants');
       }
       final vUri = f.finalUrl.resolve(variant);
-      playlist = await _get(vUri);
+      playlist = await _get(vUri, headers: headers);
       if (playlist.code != 200) {
         return _classifyHttpError(playlist, vUri, geoAllowed, userCountry, sw.elapsedMilliseconds);
       }
@@ -244,7 +246,7 @@ class StreamHealthChecker {
       return HealthResult(StreamStatus.offline, httpCode: playlist.code, detail: 'playlist_has_no_segments');
     }
     final sUri = playlist.finalUrl.resolve(seg);
-    final s = await _get(sUri, range: 'bytes=0-2047');
+    final s = await _get(sUri, range: 'bytes=0-2047', headers: headers);
     final ms = sw.elapsedMilliseconds;
     if (s.code == 200 || s.code == 206) {
       return HealthResult(StreamStatus.online, httpCode: s.code, detail: 'playlist_and_segment_ok', latencyMs: ms);
@@ -259,7 +261,7 @@ class StreamHealthChecker {
     }
     HealthResult? first;
     for (final u in [c.streamUrl, c.secondaryUrl].where((u) => u.isNotEmpty)) {
-      final r = await check(u, c.streamType, geoAllowed: c.geoAllowed, userCountry: userCountry);
+      final r = await check(u, c.streamType, geoAllowed: c.geoAllowed, userCountry: userCountry, headers: c.httpHeaders);
       diag.info('health', '${c.id} ${redactUrl(u)} -> $r');
       if (r.status == StreamStatus.online) return r;
       first ??= r;

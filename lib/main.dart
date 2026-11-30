@@ -10,6 +10,7 @@ import 'core/diagnostics.dart';
 import 'core/http_client_factory.dart';
 import 'data/database_repository.dart';
 import 'data/local_store.dart';
+import 'data/playlist_store.dart';
 import 'services/logo_cache.dart';
 import 'state/app_state.dart';
 import 'ui/home/home_screen.dart';
@@ -46,6 +47,7 @@ Future<void> main() async {
     repo: repo,
     store: store,
     logos: LogoCache(client: client, dir: Directory('${support.path}/logos'), repoRootUrl: repo.repoRootUrl),
+    playlists: PlaylistStore(cache: FileCacheStore(File('${support.path}/user_playlists.json')), client: client),
   );
   await state.init();
   runApp(MyAseanTvApp(state: state));

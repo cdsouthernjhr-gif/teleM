@@ -91,6 +91,7 @@ class Channel {
     this.epgId = '',
     this.notes = '',
     this.verification = '',
+    this.httpHeaders = const {},
   });
 
   final String id;
@@ -129,6 +130,9 @@ class Channel {
 
   /// Free text describing how the URL was verified.
   final String verification;
+
+  /// Extra HTTP headers (only for user playlist entries, e.g. Referer).
+  final Map<String, String> httpHeaders;
 
   bool get hasDirectStream =>
       streamType.isPlayable && (streamUrl.isNotEmpty || secondaryUrl.isNotEmpty);

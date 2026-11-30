@@ -6,6 +6,7 @@ import '../../core/strings.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 import '../player/player_screen.dart';
+import '../playlist/playlist_screens.dart';
 import '../settings/settings_screen.dart';
 import '../widgets/common.dart';
 
@@ -36,9 +37,10 @@ class HomeScreen extends StatelessWidget {
                 if (announcement.isNotEmpty) _Banner(announcement, Icons.campaign, AppColors.accent2),
                 const SizedBox(height: 10),
                 const _CountryBar(),
-                if (app.selectedCountry != kFavouritesTab) const _CategoryBar(),
+                if (app.selectedCountry != kFavouritesTab && app.selectedCountry != kPlaylistTab)
+                  const _CategoryBar(),
                 const SizedBox(height: 8),
-                const Expanded(child: _ChannelGrid()),
+                Expanded(child: app.selectedCountry == kPlaylistTab ? const PlaylistHome() : const _ChannelGrid()),
               ],
             ),
           ),
@@ -219,6 +221,7 @@ class _CountryBar extends StatelessWidget {
     final items = <(String, String)>[
       for (final c in b.countries) (c.code, c.name(app.lang)),
       (kFavouritesTab, '★ ${app.s.t('favourites')}'),
+      (kPlaylistTab, '▶ ${app.s.t('my_playlists')}'),
     ];
     return SizedBox(
       height: 46,

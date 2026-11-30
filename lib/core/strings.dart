@@ -157,6 +157,51 @@ class S {
       'ms': '▲▼ tukar saluran · ◀ senarai · OK kawalan · BACK keluar',
       'en': '▲▼ change channel · ◀ list · OK controls · BACK exit'
     },
+    'my_playlists': {'ms': 'Playlist Saya', 'en': 'My Playlists'},
+    'add_playlist': {'ms': 'TAMBAH PLAYLIST', 'en': 'ADD PLAYLIST'},
+    'edit_playlist': {'ms': 'Edit playlist', 'en': 'Edit playlist'},
+    'playlist_name': {'ms': 'Nama playlist', 'en': 'Playlist name'},
+    'playlist_url': {'ms': 'URL playlist (http/https)', 'en': 'Playlist URL (http/https)'},
+    'playlist_paste': {'ms': 'Atau tampal kandungan playlist di sini', 'en': 'Or paste the playlist content here'},
+    'playlist_formats': {
+      'ms': 'Format: M3U/M3U8, PLS, XSPF, JSON, teks (satu URL setiap baris atau "nama,url").',
+      'en': 'Formats: M3U/M3U8, PLS, XSPF, JSON, text (one URL per line or "name,url").'
+    },
+    'playlist_drm_note': {
+      'ms': 'Entri yang memerlukan kunci DRM (ClearKey/Widevine) tidak disokong dan akan dilangkau.',
+      'en': 'Entries that need DRM keys (ClearKey/Widevine) are not supported and are skipped.'
+    },
+    'no_playlists': {
+      'ms': 'Belum ada playlist. Tekan TAMBAH PLAYLIST untuk menambah dari URL atau teks.',
+      'en': 'No playlists yet. Press ADD PLAYLIST to add one from a URL or text.'
+    },
+    'open': {'ms': 'BUKA', 'en': 'OPEN'},
+    'refresh': {'ms': 'MUAT SEMULA', 'en': 'REFRESH'},
+    'edit': {'ms': 'EDIT', 'en': 'EDIT'},
+    'delete': {'ms': 'PADAM', 'en': 'DELETE'},
+    'save': {'ms': 'SIMPAN', 'en': 'SAVE'},
+    'cancel': {'ms': 'BATAL', 'en': 'CANCEL'},
+    'confirm_delete': {'ms': 'Padam item ini?', 'en': 'Delete this item?'},
+    'add_channel': {'ms': 'TAMBAH SALURAN', 'en': 'ADD CHANNEL'},
+    'edit_channel': {'ms': 'Edit saluran', 'en': 'Edit channel'},
+    'channel_name': {'ms': 'Nama saluran', 'en': 'Channel name'},
+    'channel_url': {'ms': 'URL stream (http/https)', 'en': 'Stream URL (http/https)'},
+    'channel_group': {'ms': 'Kumpulan (pilihan)', 'en': 'Group (optional)'},
+    'header_referer': {'ms': 'Referer (pilihan)', 'en': 'Referer (optional)'},
+    'header_ua': {'ms': 'User-Agent (pilihan)', 'en': 'User-Agent (optional)'},
+    'test_all': {'ms': 'UJI SEMUA', 'en': 'TEST ALL'},
+    'entries': {'ms': 'saluran', 'en': 'channels'},
+    'imported': {'ms': 'Diimport', 'en': 'Imported'},
+    'skipped_drm': {'ms': 'dilangkau (DRM)', 'en': 'skipped (DRM)'},
+    'skipped_other': {'ms': 'dilangkau (tidak sah/berulang)', 'en': 'skipped (invalid/duplicate)'},
+    'import_failed': {'ms': 'Gagal memuatkan playlist', 'en': 'Could not load playlist'},
+    'invalid_url': {'ms': 'URL tidak sah', 'en': 'Invalid URL'},
+    'need_url_or_text': {'ms': 'Masukkan URL atau tampal kandungan', 'en': 'Enter a URL or paste content'},
+    'refresh_overwrites': {
+      'ms': 'Muat semula akan menggantikan senarai dengan kandungan terkini dari URL.',
+      'en': 'Refresh replaces the list with the latest content from the URL.'
+    },
+    'all_groups': {'ms': 'Semua', 'en': 'All'},
     'status_online': {'ms': 'ONLINE', 'en': 'ONLINE'},
   };
 

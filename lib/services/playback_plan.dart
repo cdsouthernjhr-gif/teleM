@@ -8,10 +8,11 @@ import 'stream_health_checker.dart';
 enum SourceKind { primary, secondary }
 
 class PlaybackSource {
-  PlaybackSource(this.url, this.type, this.kind);
+  PlaybackSource(this.url, this.type, this.kind, {this.headers = const {}});
   final String url;
   final StreamType type;
   final SourceKind kind;
+  final Map<String, String> headers;
 }
 
 /// Builds the ordered list of playable, policy-approved sources:
@@ -21,10 +22,10 @@ List<PlaybackSource> buildSources(Channel c, UrlPolicy policy) {
   if (!c.streamType.isPlayable) return const [];
   final out = <PlaybackSource>[];
   if (c.streamUrl.isNotEmpty && policy.isStreamAllowed(c.streamUrl)) {
-    out.add(PlaybackSource(c.streamUrl, c.streamType, SourceKind.primary));
+    out.add(PlaybackSource(c.streamUrl, c.streamType, SourceKind.primary, headers: c.httpHeaders));
   }
   if (c.secondaryUrl.isNotEmpty && c.secondaryUrl != c.streamUrl && policy.isStreamAllowed(c.secondaryUrl)) {
-    out.add(PlaybackSource(c.secondaryUrl, c.streamType, SourceKind.secondary));
+    out.add(PlaybackSource(c.secondaryUrl, c.streamType, SourceKind.secondary, headers: c.httpHeaders));
   }
   return out;
 }
