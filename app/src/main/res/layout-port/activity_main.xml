@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:orientation="vertical">
+    <HorizontalScrollView android:id="@+id/nav_scroll" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/surface" android:scrollbars="none">
+        <LinearLayout android:id="@+id/nav" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:padding="6dp">
+            <TextView android:id="@+id/brand" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="10dp" android:text="SMART IPTV"
+                android:textColor="@color/accent" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/nav_home" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_home" android:text="@string/nav_home" />
+            <TextView android:id="@+id/nav_live" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_live" android:text="@string/nav_live" />
+            <TextView android:id="@+id/nav_movies" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_movie" android:text="@string/nav_movies" />
+            <TextView android:id="@+id/nav_series" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_series" android:text="@string/nav_series" />
+            <TextView android:id="@+id/nav_radio" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_radio" android:text="@string/nav_radio" />
+            <TextView android:id="@+id/nav_epg" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_epg" android:text="@string/nav_epg" />
+            <TextView android:id="@+id/nav_favorites" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_favorite" android:text="@string/nav_favorites" />
+            <TextView android:id="@+id/nav_recent" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_history" android:text="@string/nav_recent" />
+            <TextView android:id="@+id/nav_playlists" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_playlist" android:text="@string/nav_playlists" />
+            <TextView android:id="@+id/nav_settings" style="@style/NavItem" android:layout_width="wrap_content" android:layout_marginBottom="4dp" android:layout_marginEnd="4dp" android:drawableStart="@drawable/ic_settings" android:text="@string/nav_settings" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <FrameLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

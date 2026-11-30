@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Utama</string>
+    <string name="nav_live">TV Langsung</string>
+    <string name="nav_movies">Filem</string>
+    <string name="nav_series">Siri</string>
+    <string name="nav_radio">Radio</string>
+    <string name="nav_epg">Panduan EPG</string>
+    <string name="nav_favorites">Kegemaran</string>
+    <string name="nav_recent">Baru Ditonton</string>
+    <string name="nav_playlists">Pengurus Playlist</string>
+    <string name="nav_settings">Tetapan</string>
+    <string name="search_hint">Cari…</string>
+    <string name="all">Semua</string>
+    <string name="empty">Tiada apa-apa lagi.</string>
+    <string name="no_playlists">Belum ada playlist. Buka Pengurus Playlist untuk menambah.</string>
+    <string name="continue_watching">Sambung menonton</string>
+    <string name="playlists">Playlist</string>
+    <string name="now">Kini</string>
+    <string name="next">Seterusnya</string>
+    <string name="no_epg">Tiada maklumat rancangan</string>
+    <string name="fullscreen">Skrin penuh</string>
+    <string name="favorite">Kegemaran</string>
+    <string name="unfavorite">Buang kegemaran</string>
+    <string name="play">Main</string>
+    <string name="resume">Sambung</string>
+    <string name="from_start">Main dari awal</string>
+    <string name="seasons">Musim</string>
+    <string name="episodes">Episod</string>
+    <string name="season_n" formatted="true">Musim %d</string>
+    <string name="add_playlist">Tambah playlist</string>
+    <string name="refresh">Muat semula</string>
+    <string name="refresh_all">Muat semula semua</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Padam</string>
+    <string name="enable">Aktifkan</string>
+    <string name="disable">Nyahaktif</string>
+    <string name="rename">Nama semula</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="ok">OK</string>
+    <string name="export_config">Eksport konfigurasi</string>
+    <string name="import_config">Import konfigurasi</string>
+    <string name="refresh_epg">Muat semula EPG</string>
+    <string name="src_url">URL (M3U, M3U8, JSON, MPD atau stream)</string>
+    <string name="src_file">Fail tempatan / USB</string>
+    <string name="src_text">Tampal teks</string>
+    <string name="src_xtream">Akaun Xtream Codes</string>
+    <string name="f_name">Nama</string>
+    <string name="f_url">URL</string>
+    <string name="f_epg">URL EPG (XMLTV / JSON, pilihan)</string>
+    <string name="f_ua">User-Agent (pilihan)</string>
+    <string name="f_refresh_hours">Muat semula automatik setiap (jam, 0 = tutup)</string>
+    <string name="f_server">Pelayan (http://host:port)</string>
+    <string name="f_username">Nama pengguna</string>
+    <string name="f_password">Kata laluan</string>
+    <string name="f_text">Tampal M3U / JSON / senarai URL</string>
+    <string name="choose_file">Pilih fail</string>
+    <string name="choose_epg_file">Pilih fail EPG</string>
+    <string name="authorized_note">Tambah hanya sumber yang anda dibenarkan guna. Kandungan DRM perlukan pelayan lesen rasmi; kunci mentah tidak disokong.</string>
+    <string name="password_secure">Kata laluan disimpan secara tersulit dalam peranti ini dan tidak dieksport.</string>
+    <string name="http_warning">Sumber ini menggunakan http:// (tidak disulitkan). HTTPS disyorkan.</string>
+    <string name="working">Sedang diproses…</string>
+    <string name="last_refresh" formatted="true">Kemas kini terakhir: %s</string>
+    <string name="never">belum</string>
+    <string name="counts" formatted="true">%1$d langsung · %2$d filem · %3$d siri · %4$d radio</string>
+    <string name="status_ok">OK</string>
+    <string name="status_error">Ralat</string>
+    <string name="status_empty">Kosong</string>
+    <string name="status_never">Belum dimuat</string>
+    <string name="status_needs_password">Perlu kata laluan</string>
+    <string name="disabled">Dinyahaktif</string>
+    <string name="confirm_delete" formatted="true">Padam "%s"?</string>
+    <string name="builtin_disable_only">Senarai terbina dalam hanya boleh dinyahaktif.</string>
+    <string name="reminders">Peringatan rancangan</string>
+    <string name="reminder_starting">Bermula dalam 2 minit</string>
+    <string name="remind_me">Ingatkan saya</string>
+    <string name="reminder_set">Peringatan ditetapkan</string>
+    <string name="reminder_removed">Peringatan dibuang</string>
+    <string name="watch_live">Tonton langsung</string>
+    <string name="catchup">Tonton ulangan (catch-up)</string>
+    <string name="catchup_unavailable" formatted="true">Catch-up tidak tersedia: %s</string>
+    <string name="today">Hari ini</string>
+    <string name="tomorrow">Esok</string>
+    <string name="yesterday">Semalam</string>
+    <string name="audio">Audio</string>
+    <string name="subtitles">Sari kata</string>
+    <string name="quality">Kualiti</string>
+    <string name="aspect">Nisbah aspek</string>
+    <string name="stats">Statistik main semula</string>
+    <string name="drm_report">Keserasian DRM</string>
+    <string name="go_live">Ke siaran langsung</string>
+    <string name="options">Pilihan</string>
+    <string name="retrying" formatted="true">Menyambung semula (%1$d/%2$d)…</string>
+    <string name="buffering">Menimbal…</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="auto">Auto</string>
+    <string name="off">Tutup</string>
+    <string name="drm_title">Laporan keserasian DRM</string>
+    <string name="device">Peranti</string>
+    <string name="stream">Stream</string>
+    <string name="check_stream">Semak URL stream</string>
+    <string name="check">Semak</string>
+    <string name="eligible">Boleh dimainkan</string>
+    <string name="not_eligible">Tidak boleh dimainkan pada peranti ini</string>
+    <string name="diagnostics">Log diagnostik</string>
+    <string name="clear">Kosongkan</string>
+    <string name="about">Perihal</string>
+    <string name="clear_history">Kosongkan sejarah</string>
+    <string name="now_playing">Sedang dimainkan</string>
+    <string name="stop">Henti</string>
+    <string name="channel_number" formatted="true">Saluran %d</string>
+    <string name="imported_n" formatted="true">%d playlist diimport. Akaun Xtream perlukan kata laluan semula.</string>
+    <string name="exported">Konfigurasi dieksport</string>
+    <string name="epg_search">Cari rancangan</string>
+    <string name="minutes_short" formatted="true">%d min</string>
+    <string name="loading">Memuatkan…</string>
+    <string name="error_prefix" formatted="true">Ralat: %s</string>
+</resources>

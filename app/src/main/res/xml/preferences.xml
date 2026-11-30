@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="Playlists &amp; EPG" app:iconSpaceReserved="false">
+        <ListPreference android:key="default_playlist" android:title="Default playlist" android:defaultValue="0" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="playlist_refresh_hours" android:title="Playlist refresh interval (default for new playlists)" android:defaultValue="24"
+            android:entries="@array/hours_labels" android:entryValues="@array/hours_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="epg_refresh_hours" android:title="EPG refresh interval" android:defaultValue="12"
+            android:entries="@array/hours_labels" android:entryValues="@array/hours_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <Preference android:key="epg_now" android:title="Refresh EPG now" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Player" app:iconSpaceReserved="false">
+        <ListPreference android:key="player_choice" android:title="Player" android:defaultValue="media3"
+            android:entries="@array/player_labels" android:entryValues="@array/player_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="buffer_profile" android:title="Buffer" android:defaultValue="normal"
+            android:entries="@array/buffer_labels" android:entryValues="@array/buffer_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="decoder_mode" android:title="Decoding" android:defaultValue="hardware"
+            android:entries="@array/decoder_labels" android:entryValues="@array/decoder_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <EditTextPreference android:key="audio_language" android:title="Default audio language (ISO code, e.g. ms, en)" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <EditTextPreference android:key="subtitle_language" android:title="Default subtitle language" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="aspect_ratio" android:title="Aspect ratio" android:defaultValue="fit"
+            android:entries="@array/aspect_labels" android:entryValues="@array/aspect_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:key="auto_play" android:title="Auto-play preview in Live TV" android:defaultValue="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:key="zap_wrap" android:title="Channel zapping wraps around" android:defaultValue="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:key="zap_number_entry" android:title="Channel number entry with remote digits" android:defaultValue="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Network &amp; interface" app:iconSpaceReserved="false">
+        <ListPreference android:key="network_timeout" android:title="Network timeout" android:defaultValue="20"
+            android:entries="@array/timeout_labels" android:entryValues="@array/timeout_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="ui_theme" android:title="UI theme" android:defaultValue="dark"
+            android:entries="@array/theme_labels" android:entryValues="@array/theme_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Diagnostics" app:iconSpaceReserved="false">
+        <Preference android:key="drm_report" android:title="DRM compatibility report" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:key="diagnostic_logs" android:title="Diagnostic logs (redacted)" android:defaultValue="true" app:iconSpaceReserved="false" />
+        <Preference android:key="view_logs" android:title="View diagnostic log" app:iconSpaceReserved="false" />
+        <Preference android:key="clear_history" android:title="Clear watch history" app:iconSpaceReserved="false" />
+        <Preference android:key="about" android:title="About" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

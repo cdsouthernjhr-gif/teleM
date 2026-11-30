@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SMART IPTV MULTIPLAYER</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_live">Live TV</string>
+    <string name="nav_movies">Movies</string>
+    <string name="nav_series">Series</string>
+    <string name="nav_radio">Radio</string>
+    <string name="nav_epg">EPG Guide</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_recent">Recently Played</string>
+    <string name="nav_playlists">Playlist Manager</string>
+    <string name="nav_settings">Settings</string>
+    <string name="search_hint">Search…</string>
+    <string name="all">All</string>
+    <string name="empty">Nothing here yet.</string>
+    <string name="no_playlists">No playlists yet. Open Playlist Manager to add one.</string>
+    <string name="continue_watching">Continue watching</string>
+    <string name="playlists">Playlists</string>
+    <string name="now">Now</string>
+    <string name="next">Next</string>
+    <string name="no_epg">No programme information</string>
+    <string name="fullscreen">Full screen</string>
+    <string name="favorite">Favorite</string>
+    <string name="unfavorite">Remove favorite</string>
+    <string name="play">Play</string>
+    <string name="resume">Resume</string>
+    <string name="from_start">Play from start</string>
+    <string name="seasons">Seasons</string>
+    <string name="episodes">Episodes</string>
+    <string name="season_n" formatted="true">Season %d</string>
+    <string name="add_playlist">Add playlist</string>
+    <string name="refresh">Refresh</string>
+    <string name="refresh_all">Refresh all</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="enable">Enable</string>
+    <string name="disable">Disable</string>
+    <string name="rename">Rename</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="export_config">Export configuration</string>
+    <string name="import_config">Import configuration</string>
+    <string name="refresh_epg">Refresh EPG</string>
+    <string name="src_url">URL (M3U, M3U8, JSON, MPD or stream)</string>
+    <string name="src_file">Local file / USB</string>
+    <string name="src_text">Paste text</string>
+    <string name="src_xtream">Xtream Codes account</string>
+    <string name="f_name">Name</string>
+    <string name="f_url">URL</string>
+    <string name="f_epg">EPG URL (XMLTV / JSON, optional)</string>
+    <string name="f_ua">User-Agent (optional)</string>
+    <string name="f_refresh_hours">Auto-refresh every (hours, 0 = off)</string>
+    <string name="f_server">Server (http://host:port)</string>
+    <string name="f_username">Username</string>
+    <string name="f_password">Password</string>
+    <string name="f_text">Paste M3U / JSON / URL list</string>
+    <string name="choose_file">Choose file</string>
+    <string name="choose_epg_file">Choose EPG file</string>
+    <string name="authorized_note">Only add sources you are authorised to use. DRM content needs an official licence server; raw keys are not supported.</string>
+    <string name="password_secure">The password is stored encrypted on this device and never exported.</string>
+    <string name="http_warning">This source uses http:// (not encrypted). HTTPS is recommended.</string>
+    <string name="working">Working…</string>
+    <string name="last_refresh" formatted="true">Last refresh: %s</string>
+    <string name="never">never</string>
+    <string name="counts" formatted="true">%1$d live · %2$d movies · %3$d series · %4$d radio</string>
+    <string name="status_ok">OK</string>
+    <string name="status_error">Error</string>
+    <string name="status_empty">Empty</string>
+    <string name="status_never">Not loaded</string>
+    <string name="status_needs_password">Password needed</string>
+    <string name="disabled">Disabled</string>
+    <string name="confirm_delete" formatted="true">Delete "%s"?</string>
+    <string name="builtin_disable_only">The built-in list can only be disabled.</string>
+    <string name="reminders">Programme reminders</string>
+    <string name="reminder_starting">Starts in 2 minutes</string>
+    <string name="remind_me">Remind me</string>
+    <string name="reminder_set">Reminder set</string>
+    <string name="reminder_removed">Reminder removed</string>
+    <string name="watch_live">Watch live</string>
+    <string name="catchup">Watch replay (catch-up)</string>
+    <string name="catchup_unavailable" formatted="true">Catch-up not available: %s</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="audio">Audio</string>
+    <string name="subtitles">Subtitles</string>
+    <string name="quality">Quality</string>
+    <string name="aspect">Aspect ratio</string>
+    <string name="stats">Playback statistics</string>
+    <string name="drm_report">DRM compatibility</string>
+    <string name="go_live">Go to live</string>
+    <string name="options">Options</string>
+    <string name="retrying" formatted="true">Reconnecting (%1$d/%2$d)…</string>
+    <string name="buffering">Buffering…</string>
+    <string name="retry">Retry</string>
+    <string name="auto">Auto</string>
+    <string name="off">Off</string>
+    <string name="drm_title">DRM compatibility report</string>
+    <string name="device">Device</string>
+    <string name="stream">Stream</string>
+    <string name="check_stream">Check a stream URL</string>
+    <string name="check">Check</string>
+    <string name="eligible">Playback eligible</string>
+    <string name="not_eligible">Playback not possible on this device</string>
+    <string name="diagnostics">Diagnostic logs</string>
+    <string name="clear">Clear</string>
+    <string name="about">About</string>
+    <string name="clear_history">Clear history</string>
+    <string name="now_playing">Now playing</string>
+    <string name="stop">Stop</string>
+    <string name="channel_number" formatted="true">Channel %d</string>
+    <string name="imported_n" formatted="true">Imported %d playlists. Xtream accounts need their password again.</string>
+    <string name="exported">Configuration exported</string>
+    <string name="epg_search">Search programmes</string>
+    <string name="minutes_short" formatted="true">%d min</string>
+    <string name="loading">Loading…</string>
+    <string name="error_prefix" formatted="true">Error: %s</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black">
+    <androidx.media3.ui.PlayerView android:id="@+id/player_view" android:layout_width="match_parent" android:layout_height="match_parent"
+        app:show_buffering="always" app:show_timeout="4000" app:show_subtitle_button="true" />
+    <LinearLayout android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top"
+        android:background="@color/scrim" android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="14dp"
+            android:textColor="@color/accent" android:textSize="28sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/logo" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginEnd="12dp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
+                android:textColor="@color/text" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/now" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
+                android:textColor="@color/accent" android:textSize="@dimen/text_m" />
+            <TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
+                android:textColor="@color/text_dim" android:textSize="@dimen/text_s" />
+        </LinearLayout>
+        <TextView android:id="@+id/btn_options" style="@style/Chip" android:text="@string/options" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/status_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+        android:background="@drawable/bg_panel" android:gravity="center" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="520dp" android:gravity="center"
+            android:textColor="@color/text" android:textSize="@dimen/text_m" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <TextView android:id="@+id/btn_retry" style="@style/Chip" android:layout_marginEnd="8dp" android:text="@string/retry" />
+            <TextView android:id="@+id/btn_drm" style="@style/Chip" android:text="@string/drm_report" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/number_entry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end"
+        android:layout_margin="24dp" android:background="@drawable/bg_panel" android:padding="14dp" android:textColor="@color/accent" android:textSize="40sp"
+        android:textStyle="bold" android:visibility="gone" />
+</FrameLayout>

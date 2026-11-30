@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+    android:background="@drawable/bg_focusable" android:focusable="true" android:clickable="true"
+    android:gravity="center_vertical" android:orientation="horizontal" android:padding="8dp">
+    <TextView android:id="@+id/number" android:layout_width="44dp" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="@color/text_dim" android:textSize="@dimen/text_s" />
+    <ImageView android:id="@+id/logo" android:layout_width="@dimen/logo" android:layout_height="@dimen/logo"
+        android:layout_marginEnd="10dp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:ellipsize="end" android:singleLine="true" android:textColor="@color/text" android:textSize="@dimen/text_m" android:textStyle="bold" />
+        <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:ellipsize="end" android:maxLines="2" android:textColor="@color/text_dim" android:textSize="@dimen/text_s" />
+    </LinearLayout>
+    <TextView android:id="@+id/badge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="6dp" android:background="@drawable/bg_badge" android:paddingStart="6dp" android:paddingEnd="6dp"
+        android:paddingTop="2dp" android:paddingBottom="2dp" android:textColor="@color/gold" android:textSize="11sp" android:visibility="gone" />
+</LinearLayout>
