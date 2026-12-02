@@ -1,7 +1,7 @@
 {
-  "database_version": 5,
+  "database_version": 6,
   "min_app_build": 1,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "allowed_stream_domains": [
     "cdn.gunadarma.ac.id",
     "d25tgymtnqzu8s.cloudfront.net",
@@ -12,16 +12,30 @@
     "lingkartv.my.id",
     "live.salira.tv",
     "ott-balancer.tvri.go.id",
+    "playerservices.streamtheworld.com",
     "pull.daaiplus.com",
     "rinjanitv.cloud",
     "rodjatv.com",
+    "stream.rcs.revma.com",
     "tglmp04.akamaized.net"
   ],
   "allowed_official_domains": [
+    "988.com.my",
+    "aforadio.my",
+    "bfm.my",
+    "catsfm.my",
     "channelnewsasia.com",
+    "cityplusfm.my",
+    "eight.audio",
+    "flyfm.audio",
+    "hotfm.audio",
+    "ikimhub.my",
+    "koolfm.audio",
     "metrotvnews.com",
     "mewatch.sg",
     "rtm.gov.my",
+    "suria.my",
+    "syok.my",
     "tvri.go.id"
   ],
   "test_stream": {

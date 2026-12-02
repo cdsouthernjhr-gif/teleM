@@ -79,9 +79,11 @@ class FavoritesFragment : SimpleListFragment() {
         super.onViewCreated(view, savedInstanceState)
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                ServiceLocator.content.favorites().collect { list ->
-                    show(list.map { Row("${it.itemType}|${it.itemKey}", it.title, it.itemType.lowercase(), it.imageUrl, payload = it) })
-                }
+                kotlinx.coroutines.flow.combine(ServiceLocator.content.favorites(), ServiceLocator.health.statuses()) { l, h -> l to h }
+                    .collect { (list, health) ->
+                        show(list.map { Row("${it.itemType}|${it.itemKey}", it.title, it.itemType.lowercase(), it.imageUrl, payload = it,
+                            health = health[it.itemKey]) })
+                    }
             }
         }
     }

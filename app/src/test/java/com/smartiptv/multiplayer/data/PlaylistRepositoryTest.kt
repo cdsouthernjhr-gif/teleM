@@ -186,6 +186,7 @@ https://drm.example.com/x.mpd
         val p = db.playlists().firstOfType(SourceType.BUILTIN)!!
         assertEquals("OK", p.lastStatus)
         assertTrue(p.channelCount > 0)
+        assertTrue("built-in radio stations", p.radioCount >= 40)
     }
 
     companion object {

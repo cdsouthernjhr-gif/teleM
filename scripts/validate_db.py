@@ -59,6 +59,21 @@ for g in ch.get("countries", []):
         if c.get("availability") == "online" and not c.get("last_checked"): err(f"{w}: online requires last_checked")
         if c.get("availability") == "online" and not url: err(f"{w}: online requires stream_url")
         alts[cid] = c.get("alternatives", [])
+    for r in g.get("radio", []):
+        rid = r.get("id", "")
+        w = f"channels.json radio[{rid}]"
+        if not re.match(r"^[a-z]{2}_radio_[a-z0-9_]+$", rid): err(f"{w}: bad id")
+        if rid in ids: err(f"{w}: duplicate id")
+        ids.add(rid)
+        if not r.get("name"): err(f"{w}: name required")
+        if r.get("type") != "radio": err(f"{w}: type must be radio")
+        if r.get("stream_type") not in ("audio", "hls"): err(f"{w}: stream_type must be audio/hls")
+        u = urlparse(r.get("stream_url", ""))
+        if u.scheme != "https": err(f"{w}: stream_url must be https")
+        elif not host_ok(u.hostname or "", stream_domains): err(f"{w}: host {u.hostname} not in allowed_stream_domains")
+        off = r.get("official_url", "")
+        if off and (urlparse(off).scheme != "https" or not host_ok(urlparse(off).hostname or "", official_domains)): err(f"{w}: official_url not allowed")
+        if r.get("availability") == "online" and not r.get("last_checked"): err(f"{w}: online requires last_checked")
 for cid, a in alts.items():
     for x in a:
         if x not in ids: err(f"channels.json[{cid}]: alternative {x} does not exist")
@@ -69,6 +84,7 @@ for k, progs in (epg.get("programs") or {}).items():
 for w in warnings: print("WARNING", w)
 for e in errors: print("ERROR  ", e)
 total = sum(len(g.get("channels", [])) for g in ch.get("countries", []))
+radios = sum(len(g.get("radio", [])) for g in ch.get("countries", []))
 if not errors:
-    print(f"OK: database v{cfg['database_version']}, {total} channels, {len(codes)} countries")
+    print(f"OK: database v{cfg['database_version']}, {total} channels, {radios} radio stations, {len(codes)} countries")
 sys.exit(1 if errors else 0)

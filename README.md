@@ -8,10 +8,11 @@ It plays playlists you are authorised to use, plus a built-in list of tested fre
 |---|---|
 | Engine | AndroidX Media3 ExoPlayer 1.5.1 (HLS, DASH, MPEG-TS, MP4, MKV, audio), one shared player instance |
 | Playlists | M3U/M3U8, JSON, MPD, PLS, XSPF, direct stream URL, Xtream Codes account. Sources: URL, local file or USB (document picker), pasted text |
-| Data | Room/SQLite (12 entities), streaming parsers, batched transactional imports |
+| Data | Room/SQLite (13 entities, migrations from v1), streaming parsers, batched transactional imports |
 | Screens | Home, Live TV (categories \| channels \| preview + Now/Next), Movies, Series, Radio, EPG Guide, Favorites, Recently Played, Playlist Manager, Settings, DRM report |
 | EPG | XMLTV (also `.gz`) and JSON, remote URL or local file, auto-refresh, search, reminders, catch-up |
 | DRM | Official MediaDrm/Media3 only (Widevine, PlayReady, ClearKey via a licence server). Device and manifest compatibility report |
+| Channel check | Online/offline status for every live channel and radio station, in the built-in list **and** user playlists. Coloured dot per channel (Live TV, Radio, Favorites), per-playlist summary, "Check channels" / "Check all", optional daily check, optional hiding of offline channels. A real check, not HTTP 200: HLS must load the newest segment, audio/TS must deliver data. Real playback also updates the status |
 | TV | D-pad focus, ▲▼/CH± zapping, number entry, Leanback launcher banner |
 
 ## Build

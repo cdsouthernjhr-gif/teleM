@@ -30,6 +30,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
         click("epg_now") { Scheduler.refreshEpgNow(requireContext()); requireContext().toast(getString(R.string.working)) }
+        click("health_now") { Scheduler.checkHealth(requireContext(), 0); requireContext().toast(getString(R.string.health_checking)) }
         click("drm_report") { startActivity(Intent(requireContext(), DrmReportActivity::class.java)) }
         click("view_logs") {
             AlertDialog.Builder(requireContext()).setTitle(R.string.diagnostics)
@@ -55,7 +56,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         when (key) {
             Settings.K_TIMEOUT -> Http.reconfigure(ServiceLocator.settings.networkTimeoutSec.toLong())
             Settings.K_DIAG -> DiagLog.enabled = ServiceLocator.settings.diagnostics
-            Settings.K_EPG_REFRESH -> Scheduler.schedulePeriodic(requireContext())
+            Settings.K_EPG_REFRESH, Settings.K_HEALTH_DAILY -> Scheduler.schedulePeriodic(requireContext())
             // Player settings apply to a freshly built player (single instance is rebuilt).
             Settings.K_BUFFER, Settings.K_DECODER, Settings.K_AUDIO_LANG, Settings.K_SUB_LANG -> ServiceLocator.player.release()
             Settings.K_THEME -> activity?.recreate()

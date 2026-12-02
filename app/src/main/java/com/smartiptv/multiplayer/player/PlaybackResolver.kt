@@ -18,19 +18,24 @@ class PlaybackResolver(private val db: AppDatabase, private val password: (Long)
 
     class ResolveException(msg: String) : Exception(msg)
 
-    private suspend fun realUrl(url: String): String {
+    /** Resolves `xtream://` placeholders to the real URL (password from SecureStore). */
+    suspend fun realUrl(url: String): String {
         val parts = XtreamUrls.parse(url) ?: return url
         val p = db.playlists().get(parts.playlistId) ?: throw ResolveException("Playlist no longer exists.")
         val pass = password(p.id) ?: throw ResolveException("Xtream password missing. Edit the playlist to enter it.")
         return XtreamUrls.resolve(url, p.sourceUri, p.xtreamUsername, pass)
     }
 
-    /** Confirms the real stream type when the playlist did not declare it. */
+    /**
+     * Confirms the real stream type when the playlist did not declare it.
+     * Always plays the ORIGINAL url: load balancers (Triton, Revma, Xtream) redirect
+     * to short-lived tokenised URLs, so every (re)connect must follow the redirect again.
+     */
     private suspend fun confirmType(url: String, declared: StreamType, headers: Map<String, String>, ua: String): Pair<StreamType, String> =
         withContext(Dispatchers.IO) {
             if (declared == StreamType.DASH || declared == StreamType.HLS) return@withContext declared to url
             val r = StreamProbe.probe(url, headers, ua)
-            if (r.type != StreamType.UNKNOWN) r.type to r.finalUrl else declared to url
+            (if (r.type != StreamType.UNKNOWN) r.type else declared) to url
         }
 
     suspend fun channel(c: ChannelEntity): PlayItem {

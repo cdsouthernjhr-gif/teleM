@@ -4,7 +4,7 @@ Prinsip: **jangan reka URL**, **jangan anggap HTTP 200 = berfungsi**, **jangan p
 
 ## Status semasa
 
-Pangkalan data v5 (30 Nov 2026) mengandungi 48 saluran. Setiap satu diuji ONLINE dengan `scripts/check_streams.py`. Saluran tanpa stream dan saluran yang gagal ujian (termasuk RTB, yang disekat di luar Brunei) telah dibuang.
+Pangkalan data v6 (2 Dis 2026) mengandungi 48 saluran TV dan 52 stesen radio Malaysia (diuji dengan menerima ≥16 KB audio sebenar, 2 Dis 2026, dari luar Malaysia). Sebelum itu, pangkalan data v5 (30 Nov 2026) mengandungi 48 saluran. Setiap satu diuji ONLINE dengan `scripts/check_streams.py`. Saluran tanpa stream dan saluran yang gagal ujian (termasuk RTB, yang disekat di luar Brunei) telah dibuang.
 
 ## Syarat sebelum URL boleh dimasukkan
 

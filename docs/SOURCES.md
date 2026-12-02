@@ -1,5 +1,7 @@
 # Sumber rasmi setiap saluran
 
+> **Pangkalan data v6 (2 Dis 2026):** ditambah **52 stesen radio Malaysia** percuma (RTM 29, Astro Radio 11, Media Prima 4, lain-lain 8). Semuanya stream web awam penyiar (Triton StreamTheWorld / Revma) yang diuji dengan menerima audio sebenar. Johor FM tidak dimasukkan (stream 404). Logo ditambah untuk 85 daripada 100 entri, hanya daripada URL yang diuji boleh dimuatkan: logo TV daripada koleksi `tv-logo/tv-logos` di GitHub, logo radio daripada laman/CDN rasmi penyiar (RTM, Astro, BFM, IKIM, Suria, 988, AFO). Logo Media Prima, CITYPlus dan Cats FM tidak dimasukkan kerana pelayan mereka menolak muat turun (403).
+>
 > **Pangkalan data v5 (30 Nov 2026):** 48 saluran ONLINE dikekalkan (MY 6, ID 40, SG 2). Semua saluran tanpa stream atau yang gagal ujian telah dibuang, termasuk TV3, 8TV, TV9, RCTI, SCTV, Channel 5/8/U dan RTB. Jadual di bawah menyimpan sejarah semakan.
 
 ## Stream terus dalam pangkalan data v2

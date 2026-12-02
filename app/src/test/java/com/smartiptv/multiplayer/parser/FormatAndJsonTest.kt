@@ -76,6 +76,11 @@ class FormatAndJsonTest {
         assertTrue(ch.all { it.streamUrl.startsWith("https://") })
         assertEquals(0, s.skippedInvalid)
         assertEquals(ch.size, ch.map { it.id }.toSet().size)
+        val radio = ch.filter { it.kind == com.smartiptv.multiplayer.model.ContentKind.RADIO }
+        assertTrue("expected built-in Malaysian radio", radio.size >= 40)
+        assertTrue(radio.all { it.streamType == com.smartiptv.multiplayer.model.StreamType.AUDIO && it.groupTitle.isNotBlank() })
+        assertTrue(radio.any { it.channelName == "Nasional FM" && it.groupTitle == "RTM Nasional" })
+        assertTrue(ch.none { it.kind == com.smartiptv.multiplayer.model.ContentKind.RADIO && it.channelName == "TV1" })
     }
 
     @Test fun `PLS, XSPF and MPD playlists`() {

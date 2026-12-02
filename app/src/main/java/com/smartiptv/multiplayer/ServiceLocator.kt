@@ -7,6 +7,7 @@ import com.smartiptv.multiplayer.data.db.AppDatabase
 import com.smartiptv.multiplayer.data.repo.ContentRepository
 import com.smartiptv.multiplayer.data.repo.PlaylistRepository
 import com.smartiptv.multiplayer.epg.EpgRepository
+import com.smartiptv.multiplayer.health.HealthRepository
 import com.smartiptv.multiplayer.player.PlaybackResolver
 import com.smartiptv.multiplayer.player.PlayerManager
 
@@ -23,7 +24,8 @@ object ServiceLocator {
     val content: ContentRepository by lazy { ContentRepository(db, password) }
     val epg: EpgRepository by lazy { EpgRepository(app, db, password) }
     val resolver: PlaybackResolver by lazy { PlaybackResolver(db, password) }
-    val player: PlayerManager by lazy { PlayerManager(app, settings) }
+    val player: PlayerManager by lazy { PlayerManager(app, settings).also { p -> health.attach(p) } }
+    val health: HealthRepository by lazy { HealthRepository(db, resolver) }
 
     fun init(context: Context) {
         app = context.applicationContext

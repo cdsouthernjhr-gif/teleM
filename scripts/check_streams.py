@@ -2,6 +2,7 @@
 """Stream health check for database/channels.json (no third-party packages).
 
 HLS : master playlist -> first variant -> NEWEST media segment (Range request)
+Radio (audio): at least 16 KB of audio must actually arrive (redirects followed)
 DASH: manifest must parse, must not be DRM-protected, and one segment must load
 A plain HTTP 200 is never enough.
 
@@ -50,9 +51,23 @@ def check_dash(url):
         if c not in (200, 206): return "OFFLINE", f"init segment HTTP {c}"
     return "ONLINE", "manifest + init segment OK"
 
+def check_audio(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        ct = r.headers.get("Content-Type", "")
+        data = b""
+        while len(data) < 16384:
+            c = r.read(16384 - len(data))
+            if not c: break
+            data += c
+    if data.lstrip().startswith(b"#EXTM3U"): return check_hls(url)
+    if not (ct.startswith("audio") or ct == "application/octet-stream"): return "UNKNOWN", f"content-type {ct}"
+    return ("ONLINE", f"{len(data)} bytes of {ct}") if len(data) >= 16384 else ("OFFLINE", "stream ended early")
+
 def check(url, stype):
     for attempt in range(3):
         try:
+            if stype == "audio": return check_audio(url)
             return check_dash(url) if stype == "dash" or url.split("?")[0].endswith(".mpd") else check_hls(url)
         except urllib.error.HTTPError as e:
             if e.code in (401,): return "AUTH_REQUIRED", "HTTP 401"
@@ -88,8 +103,19 @@ def main():
             keep.append(c)
             time.sleep(0.3)
         g["channels"] = keep
+        keep = []
+        for r in g.get("radio", []):
+            status, detail = check(r["stream_url"], r.get("stream_type", "audio"))
+            print(f"{r['id']:<26} {status:<15} {detail}")
+            if status == "ONLINE": online += 1
+            if write:
+                r["availability"] = status.lower(); r["last_checked"] = today
+            if prune and status != "ONLINE": removed.append(r["id"]); continue
+            keep.append(r)
+            time.sleep(0.3)
+        if "radio" in g: g["radio"] = keep
     if prune:
-        data["countries"] = [g for g in data["countries"] if g["channels"]] or data["countries"]
+        data["countries"] = [g for g in data["countries"] if g["channels"] or g.get("radio")] or data["countries"]
         ids = {c["id"] for g in data["countries"] for c in g["channels"]}
         for g in data["countries"]:
             for c in g["channels"]:
