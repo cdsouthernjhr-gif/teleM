@@ -18,6 +18,8 @@ import com.smartiptv.multiplayer.player.PlaybackState
 import com.smartiptv.multiplayer.player.PlayerManager
 import com.smartiptv.multiplayer.ui.common.ChipAdapter
 import com.smartiptv.multiplayer.ui.common.Fmt
+import com.smartiptv.multiplayer.ui.common.HealthUi
+import com.smartiptv.multiplayer.health.HealthStatus
 import com.smartiptv.multiplayer.ui.common.Row
 import com.smartiptv.multiplayer.ui.common.RowAdapter
 import com.smartiptv.multiplayer.ui.common.onTextChangedDebounced
@@ -42,6 +44,7 @@ class LiveTvFragment : Fragment(), PlayerManager.Listener {
     private var selected: ChannelEntity? = null
     private var goingFullscreen = false
     private var epgJob: Job? = null
+    private var healthJob: Job? = null
     private lateinit var chAdapter: RowAdapter
     private lateinit var catAdapter: ChipAdapter
 
@@ -60,6 +63,14 @@ class LiveTvFragment : Fragment(), PlayerManager.Listener {
         b.channels.adapter = chAdapter
         b.search.onTextChangedDebounced { query.value = it }
         b.btnFullscreen.setOnClickListener { selected?.let(::openFullscreen) }
+        b.btnCheck.setOnClickListener {
+            val ch = selected ?: return@setOnClickListener
+            b.healthInfo.text = getString(R.string.health_checking)
+            viewLifecycleOwner.lifecycleScope.launch {
+                val e = ServiceLocator.health.check(ch)
+                _b?.healthInfo?.text = HealthUi.describe(requireContext(), e)
+            }
+        }
         b.btnFav.setOnClickListener {
             val ch = selected ?: return@setOnClickListener
             viewLifecycleOwner.lifecycleScope.launch {
@@ -76,11 +87,15 @@ class LiveTvFragment : Fragment(), PlayerManager.Listener {
                     }
                 }
                 launch {
-                    combine(group, query) { g, q -> g to q }.flatMapLatest { (g, q) -> content.channels(g, q) }.collect { list ->
+                    val hideOffline = ServiceLocator.settings.hideOffline
+                    combine(combine(group, query) { g, q -> g to q }.flatMapLatest { (g, q) -> content.channels(g, q) },
+                        ServiceLocator.health.statuses()) { all, health -> all to health }.collect { (all, health) ->
+                        val list = if (hideOffline) all.filter { health[it.uid] != HealthStatus.OFFLINE } else all
                         channels = list
                         chAdapter.submitList(list.map { Row(it.uid, it.name, it.groupTitle, it.logoUrl,
                             number = it.number.takeIf { n -> n > 0 }?.toString().orEmpty(),
-                            badge = if (it.catchupType.isNotEmpty()) "⟲" else if (it.drmScheme != "NONE") "DRM" else "", payload = it) })
+                            badge = if (it.catchupType.isNotEmpty()) "⟲" else if (it.drmScheme != "NONE") "DRM" else "", payload = it,
+                            health = health[it.uid]) })
                         b.empty.visible(list.isEmpty())
                         if (selected == null && list.isNotEmpty()) showInfo(list.first())
                     }
@@ -93,6 +108,10 @@ class LiveTvFragment : Fragment(), PlayerManager.Listener {
         if (selected?.uid == ch.uid && b.chTitle.text.isNotEmpty()) return
         selected = ch
         b.chTitle.text = listOfNotNull(ch.number.takeIf { it > 0 }?.toString(), ch.name).joinToString("  ")
+        healthJob?.cancel()
+        healthJob = viewLifecycleOwner.lifecycleScope.launch {
+            ServiceLocator.health.observe(ch.uid).collect { e -> _b?.healthInfo?.text = HealthUi.describe(requireContext(), e) }
+        }
         epgJob?.cancel()
         epgJob = viewLifecycleOwner.lifecycleScope.launch {
             val np = ServiceLocator.epg.nowNext(ch.playlistId, ch.epgChannelId)

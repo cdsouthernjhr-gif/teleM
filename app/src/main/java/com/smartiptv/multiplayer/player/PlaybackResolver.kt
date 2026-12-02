@@ -18,7 +18,8 @@ class PlaybackResolver(private val db: AppDatabase, private val password: (Long)
 
     class ResolveException(msg: String) : Exception(msg)
 
-    private suspend fun realUrl(url: String): String {
+    /** Resolves `xtream://` placeholders to the real URL (password from SecureStore). */
+    suspend fun realUrl(url: String): String {
         val parts = XtreamUrls.parse(url) ?: return url
         val p = db.playlists().get(parts.playlistId) ?: throw ResolveException("Playlist no longer exists.")
         val pass = password(p.id) ?: throw ResolveException("Xtream password missing. Edit the playlist to enter it.")

@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.smartiptv.multiplayer.R
+import com.smartiptv.multiplayer.health.HealthStatus
 
 /** Row data shown by [RowAdapter] (channels, stations, episodes, favourites, programmes...). */
 data class Row(
@@ -19,6 +20,8 @@ data class Row(
     val number: String = "",
     val badge: String = "",
     val payload: Any? = null,
+    /** Last known stream health; null = not checked (no dot). */
+    val health: HealthStatus? = null,
 )
 
 class RowAdapter(
@@ -35,6 +38,7 @@ class RowAdapter(
         val subtitle: TextView? = v.findViewById(R.id.subtitle)
         val number: TextView? = v.findViewById(R.id.number)
         val badge: TextView? = v.findViewById(R.id.badge)
+        val health: TextView? = v.findViewById(R.id.health)
         val image: ImageView? = v.findViewById(R.id.logo) ?: v.findViewById(R.id.poster)
     }
 
@@ -48,6 +52,11 @@ class RowAdapter(
         h.number?.apply { text = r.number; visibility = if (r.number.isEmpty()) View.GONE else View.VISIBLE }
         h.badge?.apply { text = r.badge; visibility = if (r.badge.isEmpty()) View.GONE else View.VISIBLE }
         h.image?.let { Images.load(it, r.image, r.title) }
+        h.health?.apply {
+            val st = r.health
+            visibility = if (st == null) View.GONE else View.VISIBLE
+            if (st != null) { setTextColor(HealthUi.color(context, st)); contentDescription = HealthUi.label(context, st) }
+        }
         h.itemView.isSelected = r.key == selectedKey
         h.itemView.setOnClickListener { onClick(r) }
         h.itemView.setOnLongClickListener { onLongClick?.invoke(r); onLongClick != null }

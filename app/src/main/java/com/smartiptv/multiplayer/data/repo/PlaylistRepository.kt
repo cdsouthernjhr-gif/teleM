@@ -89,6 +89,7 @@ class PlaylistRepository(
         val p = get(id) ?: return
         if (p.sourceType == SourceType.BUILTIN) { setEnabled(id, false); return } // built-in can only be disabled
         db.playlists().delete(id) // cascades to channels, VOD, radio, EPG
+        db.health().deleteFor(id)
         secure.remove(SecureStore.xtreamPasswordKey(id))
         if (p.sourceType == SourceType.TEXT) Uri.parse(p.sourceUri).path?.let { File(it).delete() }
         if (p.sourceType == SourceType.FILE) try {

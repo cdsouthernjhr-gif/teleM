@@ -60,7 +60,8 @@ sealed class PlaybackState {
     object Playing : PlaybackState()
     object Paused : PlaybackState()
     data class Retrying(val attempt: Int, val max: Int, val reason: String) : PlaybackState()
-    data class Failed(val message: String, val code: Int) : PlaybackState()
+    /** [health]: HealthStatus name to record for the stream, or "" when the failure is the device's (codec). */
+    data class Failed(val message: String, val code: Int, val health: String = "OFFLINE") : PlaybackState()
     object Ended : PlaybackState()
 }
 
@@ -255,16 +256,17 @@ class PlayerManager(private val context: Context, private val settings: Settings
                 p.seekToDefaultPosition(); p.prepare(); return
             }
             e.errorCode in DRM_ERRORS -> {
-                emit(PlaybackState.Failed(drmMessage(e), e.errorCode)); return
+                emit(PlaybackState.Failed(drmMessage(e), e.errorCode, "DRM")); return
             }
             e.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
                 e.errorCode == PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED ||
                 e.errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ||
                 e.errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES -> {
-                emit(PlaybackState.Failed("Video codec not supported by this device.", e.errorCode)); return
+                emit(PlaybackState.Failed("Video codec not supported by this device.", e.errorCode, "")); return
             }
             http == 401 || http == 403 -> {
-                emit(PlaybackState.Failed("Access denied by the provider (HTTP $http). Check your subscription or credentials.", e.errorCode)); return
+                emit(PlaybackState.Failed("Access denied by the provider (HTTP $http). Check your subscription or credentials.", e.errorCode,
+                    if (http == 401) "AUTH" else "BLOCKED")); return
             }
             http == 404 || http == 410 -> {
                 emit(PlaybackState.Failed("Stream not found (HTTP $http). It may be offline.", e.errorCode)); return
@@ -272,7 +274,7 @@ class PlayerManager(private val context: Context, private val settings: Settings
             e.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED ||
                 e.errorCode == PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED ||
                 e.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED -> {
-                emit(PlaybackState.Failed("Unsupported or damaged stream format.", e.errorCode)); return
+                emit(PlaybackState.Failed("Unsupported or damaged stream format.", e.errorCode, "")); return
             }
         }
         scheduleRetry(e.errorCodeName)

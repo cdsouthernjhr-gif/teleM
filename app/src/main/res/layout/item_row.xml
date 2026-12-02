@@ -13,6 +13,9 @@
         <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:ellipsize="end" android:maxLines="2" android:textColor="@color/text_dim" android:textSize="@dimen/text_s" />
     </LinearLayout>
+    <!-- Stream health: coloured dot (online / offline / blocked ...), hidden until checked. -->
+    <TextView android:id="@+id/health" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="6dp" android:text="●" android:textSize="16sp" android:visibility="gone" />
     <TextView android:id="@+id/badge" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginStart="6dp" android:background="@drawable/bg_badge" android:paddingStart="6dp" android:paddingEnd="6dp"
         android:paddingTop="2dp" android:paddingBottom="2dp" android:textColor="@color/gold" android:textSize="11sp" android:visibility="gone" />

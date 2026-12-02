@@ -118,4 +118,23 @@
     <string name="minutes_short" formatted="true">%d min</string>
     <string name="loading">Loading…</string>
     <string name="error_prefix" formatted="true">Error: %s</string>
+    <string name="health_check">Channel check</string>
+    <string name="health_checking">Checking channels…</string>
+    <string name="check_channels">Check channels</string>
+    <string name="check_all">Check all channels</string>
+    <string name="check_this">Check</string>
+    <string name="stop_check">Stop check</string>
+    <string name="health_progress" formatted="true">Checking %1$d / %2$d · %3$d online</string>
+    <string name="health_done" formatted="true">Check finished: %1$d of %2$d online</string>
+    <string name="health_summary" formatted="true">● %1$d online  ● %2$d offline  ● %3$d other  ○ %4$d not checked</string>
+    <string name="health_line" formatted="true">%1$s · %2$s · %3$s</string>
+    <string name="st_online">Online</string>
+    <string name="st_offline">Offline</string>
+    <string name="st_blocked">Blocked / geo</string>
+    <string name="st_auth">Login needed</string>
+    <string name="st_drm">DRM (licence needed)</string>
+    <string name="st_timeout">No response</string>
+    <string name="st_unknown">Cannot verify</string>
+    <string name="st_never">Not checked yet</string>
+    <string name="hide_offline_on">Offline channels hidden (Settings)</string>
 </resources>

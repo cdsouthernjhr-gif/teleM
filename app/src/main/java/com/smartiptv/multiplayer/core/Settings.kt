@@ -32,6 +32,10 @@ class Settings(context: Context) {
     /** dark | black */
     val theme get() = str(K_THEME, "dark")
     val diagnostics get() = bool(K_DIAG, true)
+    /** Hide channels/stations whose last check said OFFLINE. */
+    val hideOffline get() = bool(K_HIDE_OFFLINE, false)
+    /** Daily background online/offline check (unmetered network, battery not low). */
+    val healthDaily get() = bool(K_HEALTH_DAILY, false)
 
     companion object {
         const val K_DEFAULT_PLAYLIST = "default_playlist"
@@ -49,5 +53,7 @@ class Settings(context: Context) {
         const val K_TIMEOUT = "network_timeout"
         const val K_THEME = "ui_theme"
         const val K_DIAG = "diagnostic_logs"
+        const val K_HIDE_OFFLINE = "hide_offline"
+        const val K_HEALTH_DAILY = "health_daily"
     }
 }

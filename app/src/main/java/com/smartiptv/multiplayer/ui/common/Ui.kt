@@ -97,3 +97,35 @@ fun EditText.onTextChangedDebounced(delayMs: Long = 350, block: (String) -> Unit
         }
     })
 }
+
+/** Colours and labels for stream health indicators. */
+object HealthUi {
+    fun color(ctx: android.content.Context, s: com.smartiptv.multiplayer.health.HealthStatus): Int = ctx.getColor(when (s) {
+        com.smartiptv.multiplayer.health.HealthStatus.ONLINE -> com.smartiptv.multiplayer.R.color.ok
+        com.smartiptv.multiplayer.health.HealthStatus.OFFLINE -> com.smartiptv.multiplayer.R.color.error
+        com.smartiptv.multiplayer.health.HealthStatus.DRM -> com.smartiptv.multiplayer.R.color.accent
+        com.smartiptv.multiplayer.health.HealthStatus.UNKNOWN -> com.smartiptv.multiplayer.R.color.text_dim
+        else -> com.smartiptv.multiplayer.R.color.warn
+    })
+
+    fun label(ctx: android.content.Context, s: com.smartiptv.multiplayer.health.HealthStatus?): String = ctx.getString(when (s) {
+        null -> com.smartiptv.multiplayer.R.string.st_never
+        com.smartiptv.multiplayer.health.HealthStatus.ONLINE -> com.smartiptv.multiplayer.R.string.st_online
+        com.smartiptv.multiplayer.health.HealthStatus.OFFLINE -> com.smartiptv.multiplayer.R.string.st_offline
+        com.smartiptv.multiplayer.health.HealthStatus.BLOCKED -> com.smartiptv.multiplayer.R.string.st_blocked
+        com.smartiptv.multiplayer.health.HealthStatus.AUTH -> com.smartiptv.multiplayer.R.string.st_auth
+        com.smartiptv.multiplayer.health.HealthStatus.DRM -> com.smartiptv.multiplayer.R.string.st_drm
+        com.smartiptv.multiplayer.health.HealthStatus.TIMEOUT -> com.smartiptv.multiplayer.R.string.st_timeout
+        com.smartiptv.multiplayer.health.HealthStatus.UNKNOWN -> com.smartiptv.multiplayer.R.string.st_unknown
+    })
+
+    /** "● Online · checked 12:30 · Playlist + newest segment OK" */
+    fun describe(ctx: android.content.Context, e: com.smartiptv.multiplayer.data.db.StreamHealthEntity?): CharSequence {
+        val st = com.smartiptv.multiplayer.health.HealthStatus.of(e?.status)
+        if (e == null || st == null) return "○ " + label(ctx, null)
+        val text = "● " + ctx.getString(com.smartiptv.multiplayer.R.string.health_line, label(ctx, st), Fmt.dateTime(e.checkedAt), e.detail)
+        return android.text.SpannableString(text).apply {
+            setSpan(android.text.style.ForegroundColorSpan(color(ctx, st)), 0, 1, 0)
+        }
+    }
+}

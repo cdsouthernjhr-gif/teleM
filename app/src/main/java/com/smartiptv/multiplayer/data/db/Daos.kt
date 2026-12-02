@@ -117,6 +117,7 @@ interface RadioDao {
     )
     fun observe(cat: String, q: String): Flow<List<RadioStationEntity>>
     @Query("SELECT * FROM radio_stations WHERE uid = :uid") suspend fun byUid(uid: String): RadioStationEntity?
+    @Query("SELECT * FROM radio_stations WHERE playlistId = :pid") suspend fun allFor(pid: Long): List<RadioStationEntity>
 }
 
 @Dao
@@ -162,4 +163,27 @@ interface LibraryDao {
 
     @Upsert suspend fun putSetting(s: PlaybackSettingsEntity)
     @Query("SELECT value FROM playback_settings WHERE `key` = :key") suspend fun setting(key: String): String?
+}
+
+data class UidStatus(val uid: String, val status: String)
+data class HealthCount(val playlistId: Long, val status: String, val n: Int)
+
+@Dao
+interface HealthDao {
+    @Upsert suspend fun upsert(e: StreamHealthEntity)
+    @Upsert suspend fun upsertAll(list: List<StreamHealthEntity>)
+    @Query("SELECT * FROM stream_health WHERE uid = :uid") suspend fun get(uid: String): StreamHealthEntity?
+    @Query("SELECT uid, status FROM stream_health") fun observeStatuses(): Flow<List<UidStatus>>
+    @Query("SELECT * FROM stream_health WHERE uid = :uid") fun observe(uid: String): Flow<StreamHealthEntity?>
+
+    /** Counts per playlist, only for items that still exist in the playlist. */
+    @Query(
+        """SELECT playlistId, status, COUNT(*) AS n FROM stream_health
+           WHERE uid IN (SELECT uid FROM channels) OR uid IN (SELECT uid FROM radio_stations)
+           GROUP BY playlistId, status"""
+    )
+    fun observeCounts(): Flow<List<HealthCount>>
+
+    @Query("DELETE FROM stream_health WHERE playlistId = :pid") suspend fun deleteFor(pid: Long)
+    @Query("DELETE FROM stream_health") suspend fun clear()
 }

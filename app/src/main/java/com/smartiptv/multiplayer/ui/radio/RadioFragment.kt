@@ -21,6 +21,7 @@ import com.smartiptv.multiplayer.databinding.FragmentListBinding
 import com.smartiptv.multiplayer.player.PlaybackService
 import com.smartiptv.multiplayer.ui.common.ChipAdapter
 import com.smartiptv.multiplayer.ui.common.Row
+import com.smartiptv.multiplayer.health.HealthStatus
 import com.smartiptv.multiplayer.ui.common.RowAdapter
 import com.smartiptv.multiplayer.ui.common.onTextChangedDebounced
 import com.smartiptv.multiplayer.ui.common.toast
@@ -64,8 +65,11 @@ class RadioFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { ServiceLocator.content.categories("RADIO").collect { chips.items = listOf(getString(R.string.all)) + it } }
                 launch {
-                    combine(cat, q) { a, b -> a to b }.flatMapLatest { (a, b2) -> ServiceLocator.content.radio(a, b2) }.collect { list ->
-                        adapter.submitList(list.map { Row(it.uid, it.name, it.category, it.logoUrl, payload = it) })
+                    val hideOffline = ServiceLocator.settings.hideOffline
+                    combine(combine(cat, q) { a, b -> a to b }.flatMapLatest { (a, b2) -> ServiceLocator.content.radio(a, b2) },
+                        ServiceLocator.health.statuses()) { all, health -> all to health }.collect { (all, health) ->
+                        val list = if (hideOffline) all.filter { health[it.uid] != HealthStatus.OFFLINE } else all
+                        adapter.submitList(list.map { Row(it.uid, it.name, it.category, it.logoUrl, payload = it, health = health[it.uid]) })
                         b.empty.visible(list.isEmpty())
                     }
                 }

@@ -233,3 +233,23 @@ data class PlaybackSettingsEntity(
     @PrimaryKey val key: String,
     val value: String,
 )
+
+/**
+ * Last known health of a live channel or radio stream (keyed by the item's stable uid,
+ * so the result survives playlist refreshes). Written by the stream health check and
+ * by real playback (source = "playback").
+ */
+@Entity(tableName = "stream_health", indices = [Index("playlistId")])
+data class StreamHealthEntity(
+    @PrimaryKey val uid: String,
+    val playlistId: Long,
+    val itemType: String,
+    /** HealthStatus name */
+    val status: String,
+    val detail: String = "",
+    val httpCode: Int = 0,
+    val latencyMs: Long = 0,
+    val checkedAt: Long = 0,
+    /** check | playback */
+    val source: String = "check",
+)

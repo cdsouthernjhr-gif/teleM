@@ -6,6 +6,7 @@
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
             <TextView android:id="@+id/btn_add" style="@style/Chip" android:layout_marginEnd="8dp" android:drawableStart="@drawable/ic_add" android:drawablePadding="6dp" android:text="@string/add_playlist" />
             <TextView android:id="@+id/btn_refresh_all" style="@style/Chip" android:layout_marginEnd="8dp" android:drawableStart="@drawable/ic_refresh" android:drawablePadding="6dp" android:text="@string/refresh_all" />
+            <TextView android:id="@+id/btn_check_all" style="@style/Chip" android:layout_marginEnd="8dp" android:text="@string/check_all" />
             <TextView android:id="@+id/btn_export" style="@style/Chip" android:layout_marginEnd="8dp" android:text="@string/export_config" />
             <TextView android:id="@+id/btn_import" style="@style/Chip" android:text="@string/import_config" />
         </LinearLayout>

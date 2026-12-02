@@ -28,6 +28,11 @@ import com.smartiptv.multiplayer.ui.common.Fmt
 import com.smartiptv.multiplayer.ui.common.toast
 import com.smartiptv.multiplayer.ui.common.visible
 import kotlinx.coroutines.launch
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.smartiptv.multiplayer.health.HealthStatus
+import com.smartiptv.multiplayer.work.HealthCheckWorker
+import com.smartiptv.multiplayer.work.Scheduler
 
 /** Multi-playlist manager (spec §5). */
 class PlaylistManagerFragment : Fragment() {
@@ -36,6 +41,8 @@ class PlaylistManagerFragment : Fragment() {
     private val repo get() = ServiceLocator.playlists
     private val adapter = Adapter()
     private var pickTarget: ((Uri) -> Unit)? = null
+    private var healthRunning = false
+    private var lastShownHealth: java.util.UUID? = null
 
     private val openDoc = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { pickTarget?.invoke(it) } }
     private val createDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> uri?.let(::writeExport) }
@@ -52,11 +59,39 @@ class PlaylistManagerFragment : Fragment() {
         b.btnRefreshAll.setOnClickListener { run(getString(R.string.refresh_all)) {
             repo.all().filter { it.enabled }.map { repo.refresh(it.id).message }.joinToString("\n")
         } }
+        b.btnCheckAll.setOnClickListener {
+            if (healthRunning) { Scheduler.cancelHealth(requireContext()); return@setOnClickListener }
+            Scheduler.checkHealth(requireContext(), 0)
+            status(getString(R.string.health_checking))
+        }
         b.btnExport.setOnClickListener { createDoc.launch("smart-iptv-config.json") }
         b.btnImport.setOnClickListener { openConfig.launch(arrayOf("application/json", "text/*", "*/*")) }
         b.btnAdd.requestFocus()
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { repo.observe().collect { adapter.items = it } }
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { repo.observe().collect { adapter.items = it } }
+                launch { ServiceLocator.health.counts().collect { adapter.counts = it } }
+                launch {
+                    WorkManager.getInstance(requireContext()).getWorkInfosForUniqueWorkFlow(Scheduler.HEALTH_WORK).collect { infos ->
+                        val running = infos.firstOrNull { it.state == WorkInfo.State.RUNNING }
+                        val queued = infos.any { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED }
+                        healthRunning = running != null || queued
+                        _b?.btnCheckAll?.setText(if (healthRunning) R.string.stop_check else R.string.check_all)
+                        if (running != null) {
+                            val pr = running.progress
+                            val total = pr.getInt(HealthCheckWorker.KEY_TOTAL, 0)
+                            status(if (total == 0) getString(R.string.health_checking)
+                                else getString(R.string.health_progress, pr.getInt(HealthCheckWorker.KEY_DONE, 0), total, pr.getInt(HealthCheckWorker.KEY_ONLINE, 0)))
+                        } else if (!queued) infos.lastOrNull { it.state == WorkInfo.State.SUCCEEDED }?.outputData?.let { out ->
+                            val total = out.getInt(HealthCheckWorker.KEY_TOTAL, 0)
+                            if (total > 0 && lastShownHealth != infos.last().id) {
+                                lastShownHealth = infos.last().id
+                                status(getString(R.string.health_done, out.getInt(HealthCheckWorker.KEY_ONLINE, 0), total))
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -217,6 +252,8 @@ class PlaylistManagerFragment : Fragment() {
     private inner class Adapter : RecyclerView.Adapter<Adapter.VH>() {
         var items: List<PlaylistEntity> = emptyList()
             set(v) { field = v; notifyDataSetChanged() }
+        var counts: Map<Long, Map<HealthStatus, Int>> = emptyMap()
+            set(v) { field = v; notifyDataSetChanged() }
 
         inner class VH(val v: ItemPlaylistBinding) : RecyclerView.ViewHolder(v.root)
 
@@ -246,6 +283,25 @@ class PlaylistManagerFragment : Fragment() {
                 getString(R.string.last_refresh, if (p.lastRefresh > 0) Fmt.dateTime(p.lastRefresh) else getString(R.string.never)) +
                 if (p.autoRefreshHours > 0) "  ·  ⟳ ${p.autoRefreshHours}h" else ""
             v.message.text = p.lastMessage
+            val c = counts[p.id].orEmpty()
+            val online = c[HealthStatus.ONLINE] ?: 0
+            val offline = c[HealthStatus.OFFLINE] ?: 0
+            val other = c.values.sum() - online - offline
+            val notChecked = (p.channelCount + p.radioCount - c.values.sum()).coerceAtLeast(0)
+            v.health.visible(p.channelCount + p.radioCount > 0)
+            v.health.text = android.text.SpannableString(getString(R.string.health_summary, online, offline, other, notChecked)).apply {
+                val t = toString()
+                fun paint(nth: Int, color: Int) {
+                    var i = -1; repeat(nth + 1) { i = t.indexOf('●', i + 1) }
+                    if (i >= 0) setSpan(android.text.style.ForegroundColorSpan(requireContext().getColor(color)), i, i + 1, 0)
+                }
+                paint(0, R.color.ok); paint(1, R.color.error); paint(2, R.color.warn)
+            }
+            v.btnCheck.visible(p.enabled && p.channelCount + p.radioCount > 0)
+            v.btnCheck.setOnClickListener {
+                Scheduler.checkHealth(requireContext(), p.id)
+                status("${p.name}: ${getString(R.string.health_checking)}")
+            }
             v.btnToggle.setText(if (p.enabled) R.string.disable else R.string.enable)
             v.btnRefresh.setOnClickListener { run(p.name) { summary(repo.refresh(p.id)) } }
             v.btnEpg.visible(p.epgUrl.isNotBlank())

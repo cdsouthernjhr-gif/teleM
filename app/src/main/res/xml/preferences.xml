@@ -8,6 +8,13 @@
             android:entries="@array/hours_labels" android:entryValues="@array/hours_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
         <Preference android:key="epg_now" android:title="Refresh EPG now" app:iconSpaceReserved="false" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="Channel check (online / offline)" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat android:key="hide_offline" android:title="Hide offline channels"
+            android:summary="Hide channels and stations whose last check or playback failed (OFFLINE only)" android:defaultValue="false" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:key="health_daily" android:title="Check all channels daily"
+            android:summary="Runs once a day on Wi-Fi/Ethernet when the battery is not low" android:defaultValue="false" app:iconSpaceReserved="false" />
+        <Preference android:key="health_now" android:title="Check all channels now" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
     <PreferenceCategory android:title="Player" app:iconSpaceReserved="false">
         <ListPreference android:key="player_choice" android:title="Player" android:defaultValue="media3"
             android:entries="@array/player_labels" android:entryValues="@array/player_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />

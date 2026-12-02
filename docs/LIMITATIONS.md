@@ -15,3 +15,18 @@
 | Channel logos in the built-in list | Linked (not copied) from public sources; 85/100 entries. Logos remain trademarks of their owners and are shown only to identify the channel | Coloured monogram tiles when missing or unreachable |
 | External player option | Passes the resolved URL to another app | Built-in Media3 player is the default |
 | Physical-device testing | No Android TV box or emulator was available in the build environment | Robolectric API 23 UI smoke tests and JVM tests. See COMPATIBILITY.md to record device results |
+
+## Channel check (online / offline)
+
+| Status | Meaning |
+|---|---|
+| ● Online (green) | Media really arrived: HLS playlist + newest segment, DASH manifest, or ≥2 KB of audio/TS/MP4 data. Also set when the channel starts playing |
+| ● Offline (red) | 404/410/5xx, empty playlist, missing segment, DNS/TLS failure, a web page instead of a stream, or playback failed after all retries |
+| ● Blocked / geo, Login needed, No response (orange) | HTTP 403/451, HTTP 401 or missing Xtream password, no answer within ~20 s |
+| ● DRM (blue) | Manifest reachable but encrypted. Without a licence the picture cannot be verified |
+| ● Cannot verify (grey) | rtmp/rtsp/udp links or unrecognised content |
+
+- The result depends on **where and when** the check runs: a channel can be blocked outside its country (geo) or be off-air at night. The time of the last check is shown in the Live TV preview.
+- Up to 6 streams are checked in parallel, reading at most a few hundred KB each. A large Xtream playlist (thousands of channels) takes several minutes and runs as a foreground job with a progress notification that can be cancelled.
+- "Hide offline channels" hides only OFFLINE; blocked, timeout and DRM channels stay visible because they may play on another network or device.
+- Codec errors on the device are not recorded as offline (the stream itself works).

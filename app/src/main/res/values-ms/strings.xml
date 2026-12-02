@@ -117,4 +117,23 @@
     <string name="minutes_short" formatted="true">%d min</string>
     <string name="loading">Memuatkan…</string>
     <string name="error_prefix" formatted="true">Ralat: %s</string>
+    <string name="health_check">Semakan saluran</string>
+    <string name="health_checking">Menyemak saluran…</string>
+    <string name="check_channels">Semak saluran</string>
+    <string name="check_all">Semak semua saluran</string>
+    <string name="check_this">Semak</string>
+    <string name="stop_check">Hentikan semakan</string>
+    <string name="health_progress" formatted="true">Menyemak %1$d / %2$d · %3$d online</string>
+    <string name="health_done" formatted="true">Semakan selesai: %1$d daripada %2$d online</string>
+    <string name="health_summary" formatted="true">● %1$d online  ● %2$d offline  ● %3$d lain  ○ %4$d belum disemak</string>
+    <string name="health_line" formatted="true">%1$s · %2$s · %3$s</string>
+    <string name="st_online">Online</string>
+    <string name="st_offline">Offline</string>
+    <string name="st_blocked">Disekat / geo</string>
+    <string name="st_auth">Perlu log masuk</string>
+    <string name="st_drm">DRM (perlu lesen)</string>
+    <string name="st_timeout">Tiada respons</string>
+    <string name="st_unknown">Tidak dapat disahkan</string>
+    <string name="st_never">Belum disemak</string>
+    <string name="hide_offline_on">Saluran offline disembunyikan (Tetapan)</string>
 </resources>
