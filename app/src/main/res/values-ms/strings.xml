@@ -71,6 +71,7 @@
     <string name="status_needs_password">Perlu kata laluan</string>
     <string name="disabled">Dinyahaktif</string>
     <string name="confirm_delete" formatted="true">Padam "%s"?</string>
+    <string name="deleted" formatted="true">"%s" dipadam</string>
     <string name="builtin_disable_only">Senarai terbina dalam hanya boleh dinyahaktif.</string>
     <string name="reminders">Peringatan rancangan</string>
     <string name="reminder_starting">Bermula dalam 2 minit</string>

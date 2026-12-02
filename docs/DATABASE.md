@@ -41,7 +41,7 @@ GitHub CDN mungkin menyimpan salinan lama sehingga ~5 minit selepas commit.
 | `provider` | | Penyiar, contoh RTM |
 | `type` | | `FTA` atau `Digital` |
 | `category` | ✔ | ID daripada `categories.json`: `general`, `news`, `entertainment`, `sports`, `education`, `kids`, `islamic`, `documentary` |
-| `logo` | | Laluan relatif dalam repo, contoh `logos/malaysia/tv1.png`. Kosong bermaksud monogram dipaparkan. |
+| `logo` | | URL HTTPS penuh, atau laluan relatif dalam repo seperti `logos/malaysia/tv1.png`. Kosong bermaksud monogram dipaparkan. |
 | `stream_type` | ✔ | `hls`, `dash`, `mp4` (boleh dimainkan dalam aplikasi), `web`, `platform` atau `none` |
 | `stream_url` | | URL stream utama. **HTTPS sahaja** dan domainnya mesti ada dalam `allowed_stream_domains`. |
 | `secondary_url` | | URL sandaran yang disahkan secara berasingan |
@@ -97,3 +97,21 @@ Masa mesti ISO-8601 dengan zon waktu, dan `start` mesti lebih awal daripada `end
 - `health`: `timeout_seconds` dan `max_concurrency`.
 - `playback`: `max_retries_per_source`, `retry_base_seconds` dan `stall_timeout_seconds`.
 - `announcement`: mesej yang dipaparkan di skrin utama (`ms` / `en`).
+
+## Radio terbina dalam (`countries[].radio`, sejak v6)
+
+Setiap negara boleh mempunyai senarai `radio` di sebelah `channels`. Aplikasi Kotlin memaparkannya dalam bahagian **Radio**, dikumpulkan mengikut `group` (contoh: RTM Nasional, RTM Negeri, Astro Radio, Media Prima, Lain-lain). MY ASEAN TV 1.x mengabaikan kunci ini.
+
+| Medan | Wajib | Keterangan |
+|---|---|---|
+| `id` | ✔ | `<cc>_radio_<nama>` |
+| `name` | ✔ | Nama stesen |
+| `logo` | | URL logo rasmi; kosong bermaksud monogram |
+| `type` | ✔ | Mesti `radio` |
+| `group` | ✔ | Kategori dalam skrin Radio |
+| `stream_type` | ✔ | `audio` (Icecast/Shoutcast AAC/MP3) atau `hls` |
+| `stream_url` | ✔ | HTTPS, hos dalam `allowed_stream_domains`. Gunakan URL pengimbang beban (contoh `playerservices.streamtheworld.com/api/livestream-redirect/...`, `stream.rcs.revma.com/...`), **bukan** URL nod bertoken, kerana token itu luput dalam beberapa saat. |
+| `official_url` | | Laman rasmi penyiar |
+| `availability`, `last_checked`, `verification` | | Sama seperti saluran TV |
+
+`scripts/check_streams.py` turut menguji radio: sekurang-kurangnya 16 KB audio sebenar mesti diterima.

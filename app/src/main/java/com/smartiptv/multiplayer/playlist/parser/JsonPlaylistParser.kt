@@ -16,7 +16,7 @@ import kotlinx.serialization.json.contentOrNull
  * JSON playlist parser. Accepted shapes:
  *  - `[ {name,url,...}, ... ]`
  *  - `{ "channels" | "items" | "streams" | "stations": [ ... ] }`
- *  - the MY ASEAN TV `channels.json` layout `{ "countries":[{name,channels:[...]}] }`
+ *  - the MY ASEAN TV `channels.json` layout `{ "countries":[{name,channels:[...],radio:[...]}] }`
  *
  * Per-item keys: name|title, url|stream_url|link|src, logo|tvg-logo|icon,
  * group|category|group-title, epg_id|tvg-id, type (live|movie|series|radio),
@@ -58,6 +58,11 @@ class JsonPlaylistParser {
                             // channels.json entries without a stream are platform links only.
                             if (c is JsonObject && c.str("stream_url", "url").isNullOrBlank()) return@forEach
                             item(c, gname)
+                        }
+                        // Built-in radio stations (type "radio") live beside the TV list.
+                        (g["radio"] as? JsonArray)?.forEach { r ->
+                            if (r is JsonObject && r.str("stream_url", "url").isNullOrBlank()) return@forEach
+                            item(r, "Radio $gname")
                         }
                     }
                     list != null -> list.forEach { item(it, "") }

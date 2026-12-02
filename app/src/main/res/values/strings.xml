@@ -72,6 +72,7 @@
     <string name="status_needs_password">Password needed</string>
     <string name="disabled">Disabled</string>
     <string name="confirm_delete" formatted="true">Delete "%s"?</string>
+    <string name="deleted" formatted="true">Deleted "%s"</string>
     <string name="builtin_disable_only">The built-in list can only be disabled.</string>
     <string name="reminders">Programme reminders</string>
     <string name="reminder_starting">Starts in 2 minutes</string>

@@ -127,8 +127,13 @@ class PlaylistManagerFragment : Fragment() {
             .setView(d.root)
             .setPositiveButton(R.string.save, null)
             .setNegativeButton(R.string.cancel, null)
+            .apply { if (existing != null && existing.sourceType != SourceType.BUILTIN) setNeutralButton(R.string.delete, null) }
             .create()
         dlg.setOnShowListener {
+            dlg.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
+                setTextColor(requireContext().getColor(R.color.error))
+                setOnClickListener { existing?.let { p -> confirmDelete(p) { dlg.dismiss() } } }
+            }
             dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = d.fName.text.toString()
                 val epg = d.fEpg.text.toString().trim()
@@ -247,13 +252,24 @@ class PlaylistManagerFragment : Fragment() {
             v.btnEpg.setOnClickListener { run(p.name) { ServiceLocator.epg.refresh(p).message } }
             v.btnEdit.setOnClickListener { showEditor(p) }
             v.btnToggle.setOnClickListener { viewLifecycleOwner.lifecycleScope.launch { repo.setEnabled(p.id, !p.enabled) } }
-            v.btnDelete.setOnClickListener {
-                if (p.sourceType == SourceType.BUILTIN) { requireContext().toast(getString(R.string.builtin_disable_only)); return@setOnClickListener }
-                AlertDialog.Builder(requireContext()).setMessage(getString(R.string.confirm_delete, p.name))
-                    .setPositiveButton(R.string.delete) { _, _ -> viewLifecycleOwner.lifecycleScope.launch { repo.delete(p.id) } }
-                    .setNegativeButton(R.string.cancel, null).show()
-            }
+            // Every playlist the user added can be deleted; the built-in list can only be disabled.
+            v.btnDelete.visible(p.sourceType != SourceType.BUILTIN)
+            v.btnDelete.setOnClickListener { confirmDelete(p) }
+            v.root.setOnLongClickListener { if (p.sourceType != SourceType.BUILTIN) confirmDelete(p); p.sourceType != SourceType.BUILTIN }
         }
+    }
+
+    private fun confirmDelete(p: PlaylistEntity, after: () -> Unit = {}) {
+        if (p.sourceType == SourceType.BUILTIN) { requireContext().toast(getString(R.string.builtin_disable_only)); return }
+        AlertDialog.Builder(requireContext()).setMessage(getString(R.string.confirm_delete, p.name))
+            .setPositiveButton(R.string.delete) { _, _ ->
+                after()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    repo.delete(p.id)
+                    requireContext().toast(getString(R.string.deleted, p.name))
+                }
+            }
+            .setNegativeButton(R.string.cancel, null).show()
     }
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }

@@ -78,13 +78,7 @@ class PlaylistImporter(
                         ?: throw IOException("Cannot open the selected file (permission lost?)")
                     importFile(p, writeTemp(input), "", null)
                 }
-                SourceType.BUILTIN -> {
-                    // Built-in channel list: try GitHub, fall back to the copy inside the APK.
-                    try { importUrl(p) } catch (e: Exception) {
-                        DiagLog.w("import", "built-in remote failed (${e.javaClass.simpleName}); using bundled copy")
-                        importFile(p, writeTemp(context.assets.open("channels.json")), p.sourceUri, null)
-                    }
-                }
+                SourceType.BUILTIN -> importBuiltin(p)
                 else -> importUrl(p)
             }
         } catch (e: Exception) {
@@ -132,6 +126,35 @@ class PlaylistImporter(
         }
         return f
     }
+
+    /**
+     * Built-in channel list: the GitHub copy and the copy inside the APK are compared by
+     * their "version" field and the newer one is imported, so an older remote file can
+     * never hide stations that this APK already ships. Offline -> bundled copy.
+     */
+    private suspend fun importBuiltin(p: PlaylistEntity): ImportResult {
+        val bundled = writeTemp(context.assets.open("channels.json"))
+        val remote = try {
+            val req = Request.Builder().url(p.sourceUri).build()
+            Http.client().newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) throw IOException("HTTP ${resp.code}")
+                writeTemp(resp.body?.byteStream() ?: throw IOException("Empty response"))
+            }
+        } catch (e: Exception) {
+            DiagLog.w("import", "built-in remote failed (${e.javaClass.simpleName}); using bundled copy")
+            null
+        }
+        val use = if (remote != null && dbVersion(remote) >= dbVersion(bundled)) remote else bundled
+        if (use !== remote) remote?.delete() else bundled.delete()
+        return importFile(p, use, p.sourceUri, "application/json")
+    }
+
+    private fun dbVersion(f: File): Int = try {
+        f.inputStream().use { input ->
+            val head = ByteArray(512).let { b -> String(b, 0, input.read(b).coerceAtLeast(0)) }
+            Regex("\"version\"\\s*:\\s*(\\d+)").find(head)?.groupValues?.get(1)?.toInt() ?: 0
+        }
+    } catch (_: Exception) { 0 }
 
     private suspend fun importUrl(p: PlaylistEntity): ImportResult {
         val req = Request.Builder().url(p.sourceUri).apply {

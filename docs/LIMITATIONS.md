@@ -12,6 +12,6 @@
 | JSON playlists are parsed in memory (max 40 MB) | JSON has no line-based streaming | M3U is streamed line by line (up to 200 MB) |
 | Catch-up | Only when the provider declares `catchup`/`timeshift` or Xtream `tv_archive` | EPG alone never enables replay |
 | Built-in channel list | Tested from outside Malaysia; RTB (Brunei) is geo-blocked and was removed | Add your own playlists; `scripts/check_streams.py` re-tests from your network |
-| Channel logos in the built-in list | Not shipped (trademarks) | Coloured monogram tiles |
+| Channel logos in the built-in list | Linked (not copied) from public sources; 85/100 entries. Logos remain trademarks of their owners and are shown only to identify the channel | Coloured monogram tiles when missing or unreachable |
 | External player option | Passes the resolved URL to another app | Built-in Media3 player is the default |
 | Physical-device testing | No Android TV box or emulator was available in the build environment | Robolectric API 23 UI smoke tests and JVM tests. See COMPATIBILITY.md to record device results |

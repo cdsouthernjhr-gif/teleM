@@ -6,6 +6,9 @@
             android:singleLine="true" android:textColor="@color/text" android:textSize="@dimen/text_l" android:textStyle="bold" />
         <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge"
             android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:textSize="12sp" android:textStyle="bold" />
+        <!-- Always visible (not hidden at the end of the scrolling button row); hidden only for the built-in list. -->
+        <TextView android:id="@+id/btn_delete" style="@style/Chip" android:layout_marginStart="8dp" android:drawableStart="@drawable/ic_delete"
+            android:drawablePadding="6dp" android:gravity="center_vertical" android:text="@string/delete" android:textColor="@color/error" android:textStyle="bold" />
     </LinearLayout>
     <TextView android:id="@+id/source" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="middle" android:singleLine="true"
         android:textColor="@color/text_dim" android:textSize="12sp" />
@@ -16,8 +19,7 @@
             <TextView android:id="@+id/btn_refresh" style="@style/Chip" android:layout_marginEnd="6dp" android:text="@string/refresh" />
             <TextView android:id="@+id/btn_epg" style="@style/Chip" android:layout_marginEnd="6dp" android:text="@string/refresh_epg" />
             <TextView android:id="@+id/btn_edit" style="@style/Chip" android:layout_marginEnd="6dp" android:text="@string/edit" />
-            <TextView android:id="@+id/btn_toggle" style="@style/Chip" android:layout_marginEnd="6dp" />
-            <TextView android:id="@+id/btn_delete" style="@style/Chip" android:text="@string/delete" />
+            <TextView android:id="@+id/btn_toggle" style="@style/Chip" />
         </LinearLayout>
     </HorizontalScrollView>
 </LinearLayout>
