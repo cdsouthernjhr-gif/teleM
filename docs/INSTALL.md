@@ -47,14 +47,18 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 This produces `dist\SMART_IPTV_MULTIPLAYER.apk`.
 
-## Release signing (optional)
+## Release signing
 
-Without a key, the release APK is signed with the debug key. That is fine for personal use but not for the Play Store. To sign with your own key, first create one:
+Android only installs an update when it is signed with the **same key** as the installed app. Otherwise it shows "App not installed – package conflicts with an existing package".
 
-```bash
-keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias smartiptv
-```
+Since **2.1.1**, every build (local and GitHub Actions) is signed with the fixed project key in `signing/smartiptv-release.jks` (certificate SHA-256 `14:75:F5:B9:92:29:66:91:6A:62:40:80:B2:09:8F:F2:E9:25:D0:31:F3:4D:C2:02:5D:92:5D:E2:A7:D6:08:4B`). Releases 2.0.0 and 2.1.0 were signed with throw-away CI debug keys, so they cannot be updated:
 
-Then use it in one of these ways:
-- **Locally:** create `key.properties` in the project root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Never commit it.
-- **CI:** add the repository secrets `ANDROID_KEYSTORE_BASE64` (the output of `base64 -w0 release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
+1. In the old app: **Playlist Manager → Export** to save your playlists and settings (Xtream passwords are not exported; enter them again afterwards).
+2. Uninstall the old SMART IPTV MULTIPLAYER.
+3. Install 2.1.1 or newer, then **Playlist Manager → Import** the saved file.
+
+From 2.1.1 on, new versions install over the old one and keep all data.
+
+The key is committed on purpose (personal-use app, chosen by the owner). Because the repository is public, anyone could sign an APK with it: only install APKs from this repository's Releases page.
+
+To use a private key instead, create `key.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; never commit it) or set the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Changing the key again means one more uninstall/reinstall.

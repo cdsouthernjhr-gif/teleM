@@ -48,7 +48,7 @@ jobs:
           "$AAPT" dump badging dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "sdkVersion:'23'"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           if [ -f key.properties ]; then echo "note=Signed with the project release key." >> "$GITHUB_OUTPUT";
-          else echo "note=Signed with a DEBUG key (for personal testing; not for Play Store)." >> "$GITHUB_OUTPUT"; fi
+          else echo "note=Signed with the fixed project key in signing/ (updates install over earlier 2.1.1+ builds)." >> "$GITHUB_OUTPUT"; fi
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
