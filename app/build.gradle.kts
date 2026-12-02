@@ -7,10 +7,13 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Optional release signing: create key.properties in the project root
-// (never commit it) with storeFile, storePassword, keyAlias, keyPassword.
+// Release signing. Every APK must be signed with the SAME key, otherwise Android refuses
+// to update an installed copy ("package conflicts with an existing package").
+//  1. key.properties in the project root (e.g. written by CI from repository secrets), else
+//  2. the fixed project key committed in signing/ (personal-use app; the owner chose this
+//     so that every build, local or CI, can update the installed app).
 val keystoreProps = Properties().apply {
-    val f = rootProject.file("key.properties")
+    val f = rootProject.file("key.properties").takeIf { it.exists() } ?: rootProject.file("signing/signing.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 val hasReleaseKey = keystoreProps.getProperty("storeFile")?.let { file(it).exists() } == true
@@ -23,8 +26,8 @@ android {
         applicationId = "com.smartiptv.multiplayer"
         minSdk = 23 // Android 6.0
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.1.0"
+        versionCode = 3
+        versionName = "2.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

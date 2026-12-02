@@ -13,6 +13,8 @@ captures/
 # Signing (never commit)
 key.properties
 *.jks
+# Fixed project signing key (kept on purpose so updates install over older builds)
+!signing/smartiptv-release.jks
 *.keystore
 
 # Outputs
