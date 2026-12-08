@@ -137,4 +137,31 @@
     <string name="st_unknown">Cannot verify</string>
     <string name="st_never">Not checked yet</string>
     <string name="hide_offline_on">Offline channels hidden (Settings)</string>
+    <string name="cc">CC</string>
+    <string name="captions">Captions (CC)</string>
+    <string name="cc_off">Off</string>
+    <string name="cc_original">Original language</string>
+    <string name="cc_english">English</string>
+    <string name="cc_malay">Bahasa Melayu</string>
+    <string name="cc_experimental">Live captions are generated on this device from the audio (experimental). They appear a few seconds late and can contain mistakes, especially over music or noise.</string>
+    <string name="cc_loading">CC · loading model…</string>
+    <string name="cc_listening">CC · listening…</string>
+    <string name="cc_need_model">CC · speech model not downloaded</string>
+    <string name="cc_unavailable">Captions are not supported on this device</string>
+    <string name="cc_error">CC · the speech model could not be loaded</string>
+    <string name="cc_slow">⚠ This device is slower than real time - choose a smaller model in Settings</string>
+    <string name="cc_no_translation" formatted="true">Malay translation unavailable - shown in the original language (%s)</string>
+    <string name="cc_music">♪ music</string>
+    <string name="cc_downloading" formatted="true">CC · downloading speech model %1$d%%</string>
+    <string name="cc_download_failed" formatted="true">Model download failed: %s</string>
+    <string name="cc_download_done">Speech model ready</string>
+    <string name="cc_pick_model">Download a speech model</string>
+    <string name="cc_model_tiny" formatted="true">Fast · %d MB · old TV boxes (lower accuracy, especially Malay)</string>
+    <string name="cc_model_base" formatted="true">Balanced · %d MB · recommended</string>
+    <string name="cc_model_small" formatted="true">Accurate · %d MB · powerful phones only</string>
+    <string name="download">Download</string>
+    <string name="cc_models">Speech models</string>
+    <string name="cc_installed">installed</string>
+    <string name="cc_delete_model" formatted="true">Delete %s?</string>
+    <string name="cc_wait_download">A model is already downloading</string>
 </resources>

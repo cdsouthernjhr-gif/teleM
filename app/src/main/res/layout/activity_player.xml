@@ -16,6 +16,7 @@
             <TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end"
                 android:textColor="@color/text_dim" android:textSize="@dimen/text_s" />
         </LinearLayout>
+        <TextView android:id="@+id/btn_cc" style="@style/Chip" android:layout_marginEnd="8dp" android:text="@string/cc" />
         <TextView android:id="@+id/btn_options" style="@style/Chip" android:text="@string/options" />
     </LinearLayout>
     <LinearLayout android:id="@+id/status_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
@@ -26,6 +27,16 @@
             <TextView android:id="@+id/btn_retry" style="@style/Chip" android:layout_marginEnd="8dp" android:text="@string/retry" />
             <TextView android:id="@+id/btn_drm" style="@style/Chip" android:text="@string/drm_report" />
         </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/caption_box" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginStart="32dp" android:layout_marginEnd="32dp" android:layout_marginBottom="56dp"
+        android:gravity="center_horizontal" android:orientation="vertical" android:visibility="gone">
+        <TextView android:id="@+id/caption_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#B3000000"
+            android:gravity="center" android:maxLines="3" android:ellipsize="start" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp"
+            android:paddingBottom="4dp" android:textColor="#FFFFFFFF" android:textSize="22sp" android:visibility="gone" android:shadowColor="#FF000000" android:shadowRadius="3" />
+        <TextView android:id="@+id/caption_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:background="#99000000" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp"
+            android:textColor="#FFE0E0E0" android:textSize="13sp" android:visibility="gone" />
     </LinearLayout>
     <TextView android:id="@+id/number_entry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end"
         android:layout_margin="24dp" android:background="@drawable/bg_panel" android:padding="14dp" android:textColor="@color/accent" android:textSize="40sp"

@@ -53,6 +53,7 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
     private var progressJob: Job? = null
     private var aspectIndex = 0
     private val aspects = listOf("fit", "fill", "zoom", "16_9", "4_3")
+    private lateinit var captions: CaptionController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +65,7 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
         aspectIndex = aspects.indexOf(ServiceLocator.settings.aspectRatio).coerceAtLeast(0)
         applyAspect()
         b.btnOptions.setOnClickListener { showOptions() }
+        captions = CaptionController(this, b).also { it.attach() }
         b.btnRetry.setOnClickListener { pm.retryNow() }
         b.btnDrm.setOnClickListener { openDrmReport() }
         b.playerView.setControllerVisibilityListener(androidx.media3.ui.PlayerView.ControllerVisibilityListener { v ->
@@ -128,6 +130,7 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
 
     private fun startItem(it: PlayItem) {
         item = it
+        captions.reset()
         if (channel == null || it.itemType != ItemType.CHANNEL) {
             b.number.text = ""
             b.title.text = it.title
@@ -178,6 +181,7 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
             KeyEvent.KEYCODE_DPAD_DOWN -> if (!controllerVisible && channel != null) { zap(-1); return true }
             KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_INFO -> { showOptions(); return true }
             KeyEvent.KEYCODE_LAST_CHANNEL -> { pm.goLive(); return true }
+            KeyEvent.KEYCODE_CAPTIONS -> { captions.showMenu(); return true }
             in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> if (channel != null && ServiceLocator.settings.zapNumberEntry) {
                 numberDigit(event.keyCode - KeyEvent.KEYCODE_0); return true
             }
@@ -231,12 +235,13 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
 
     private fun showOptions() {
         val fav = channel != null
-        val labels = mutableListOf(getString(R.string.audio), getString(R.string.subtitles), getString(R.string.quality),
+        val labels = mutableListOf(getString(R.string.captions), getString(R.string.audio), getString(R.string.subtitles), getString(R.string.quality),
             getString(R.string.aspect) + " (" + aspects[aspectIndex] + ")", getString(R.string.stats), getString(R.string.drm_report))
         if (item?.isLive == true) labels += getString(R.string.go_live)
         if (fav) labels += getString(R.string.favorite)
         AlertDialog.Builder(this).setTitle(R.string.options).setItems(labels.toTypedArray()) { _, w ->
             when (labels[w]) {
+                getString(R.string.captions) -> captions.showMenu()
                 getString(R.string.audio) -> pickTrack(C.TRACK_TYPE_AUDIO, R.string.audio)
                 getString(R.string.subtitles) -> pickTrack(C.TRACK_TYPE_TEXT, R.string.subtitles)
                 getString(R.string.quality) -> pickTrack(C.TRACK_TYPE_VIDEO, R.string.quality)
@@ -335,11 +340,13 @@ class PlayerActivity : AppCompatActivity(), PlayerManager.Listener {
         super.onStart()
         pm.addListener(this)
         b.playerView.player = pm.player
+        captions.onStart()
     }
 
     override fun onStop() {
         super.onStop()
         pm.removeListener(this)
+        captions.onStop()
         lifecycleScope.launch { savePosition() }
         progressJob?.cancel()
         // VOD is paused when leaving; live keeps the pipeline so the preview can continue.

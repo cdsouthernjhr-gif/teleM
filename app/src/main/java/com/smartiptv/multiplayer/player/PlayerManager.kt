@@ -13,6 +13,7 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.HttpDataSource
@@ -21,6 +22,8 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.drm.DefaultDrmSessionManagerProvider
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -80,7 +83,12 @@ data class PlaybackStats(
  * so there is never more than one decoder pipeline.
  */
 @OptIn(UnstableApi::class)
-class PlayerManager(private val context: Context, private val settings: Settings) {
+class PlayerManager(
+    private val context: Context,
+    private val settings: Settings,
+    /** Pass-through processor that feeds live captions; never alters the sound. */
+    private val audioTap: AudioProcessor? = null,
+) {
 
     interface Listener {
         fun onState(state: PlaybackState) {}
@@ -127,7 +135,16 @@ class PlayerManager(private val context: Context, private val settings: Settings
     }
 
     private fun build(): ExoPlayer {
-        val renderers = DefaultRenderersFactory(context)
+        val tap = audioTap
+        val renderers = object : DefaultRenderersFactory(context) {
+            override fun buildAudioSink(ctx: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink? =
+                if (tap == null) super.buildAudioSink(ctx, enableFloatOutput, enableAudioTrackPlaybackParams)
+                else DefaultAudioSink.Builder(ctx)
+                    .setEnableFloatOutput(enableFloatOutput)
+                    .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                    .setAudioProcessors(arrayOf(tap))
+                    .build()
+        }
             .setEnableDecoderFallback(true)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         if (settings.decoderMode == "prefer_software") {

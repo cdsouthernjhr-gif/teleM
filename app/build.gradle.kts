@@ -26,10 +26,24 @@ android {
         applicationId = "com.smartiptv.multiplayer"
         minSdk = 23 // Android 6.0
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.1.1"
+        versionCode = 4
+        versionName = "2.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        // Live captions (whisper.cpp): ARM phones and TV boxes. On other CPUs the app still
+        // installs and plays; only captions report "not supported".
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        externalNativeBuild {
+            cmake { arguments += listOf("-DANDROID_STL=c++_shared", "-DCMAKE_BUILD_TYPE=Release") }
+        }
+    }
+
+    ndkVersion = "27.2.12479018"
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     signingConfigs {
@@ -52,7 +66,7 @@ android {
         }
     }
 
-    // No native code: one universal APK works on armeabi-v7a, arm64, x86 and x86_64.
+    // One universal APK with native code for arm64-v8a and armeabi-v7a (captions).
 
     // The verified built-in channel list ships inside the APK as a fallback
     // (single source of truth: database/channels.json in this repository).
@@ -72,9 +86,18 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.isReturnDefaultValues = true
+        // Optional end-to-end caption test with the real whisper.cpp (host build) and a model:
+        // ./gradlew testDebugUnitTest -Pcaption.lib=<dir with libcaption.so> -Pcaption.model=<ggml.bin> -Pcaption.audio=<dir of 16 kHz WAVs>
+        unitTests.all { t ->
+            listOf("caption.model", "caption.audio").forEach { k -> project.findProperty(k)?.let { t.systemProperty(k, it) } }
+            project.findProperty("caption.lib")?.let { t.systemProperty("java.library.path", it) }
+        }
     }
 
     packaging {
+        // Extract .so files: ggml loads the best CPU backend for the device from the
+        // native library directory at runtime.
+        jniLibs.useLegacyPackaging = true
         resources.excludes += setOf("META-INF/AL2.0", "META-INF/LGPL2.1", "META-INF/*.kotlin_module")
     }
 }
@@ -116,6 +139,7 @@ dependencies {
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.okhttp)
     implementation(libs.coil)
+    implementation(libs.mlkit.translate)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

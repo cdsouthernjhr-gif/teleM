@@ -46,6 +46,8 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk dist/SMART_IPTV_MULTIPLAYER.apk
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | tail -1)
           "$AAPT" dump badging dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "sdkVersion:'23'"
+          unzip -l dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "lib/arm64-v8a/libcaption.so"
+          unzip -l dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "lib/armeabi-v7a/libcaption.so"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           if [ -f key.properties ]; then echo "note=Signed with the project release key." >> "$GITHUB_OUTPUT";
           else echo "note=Signed with the fixed project key in signing/ (updates install over earlier 2.1.1+ builds)." >> "$GITHUB_OUTPUT"; fi
@@ -59,7 +61,7 @@ jobs:
             dist/SHA256SUMS.txt
           body: |
             ## Muat turun
-            **SMART_IPTV_MULTIPLAYER.apk** – satu APK universal untuk Android TV Box, telefon dan tablet (armeabi-v7a, arm64, x86).
+            **SMART_IPTV_MULTIPLAYER.apk** – satu APK universal untuk Android TV Box, telefon dan tablet (ARM 32/64-bit; peranti x86 boleh main tetapi tanpa sari kata langsung).
             Minimum **Android 6.0 (API 23)**. ${{ steps.files.outputs.note }}
 
             Pasang: `adb install -r SMART_IPTV_MULTIPLAYER.apk`, atau salin ke USB dan buka dengan pengurus fail.
@@ -67,6 +69,7 @@ jobs:
             ## Kandungan
             - Live TV (kategori | saluran | pratonton + EPG), Movies, Series, Radio, EPG Guide, Kegemaran, Baru Ditonton, Pengurus Playlist, Tetapan.
             - Playlist: M3U/M3U8, JSON, MPD, PLS, XSPF, URL terus, akaun Xtream Codes; URL, fail/USB atau tampal teks.
+            - Sari kata langsung (CC, eksperimen): dijana dalam peranti daripada audio dengan Whisper; Bahasa asal, English atau Bahasa Melayu. Model suara dimuat turun sekali (31–182 MB).
             - Senarai terbina dalam: saluran FTA yang diuji ONLINE (`database/channels.json`), dikemas kini dari GitHub.
             - DRM: Widevine/PlayReady/ClearKey hanya melalui pelayan lesen rasmi; laporan keserasian DRM. Kunci DRM mentah tidak disokong.
             - Dokumentasi: `docs/INSTALL.md`, `docs/COMPATIBILITY.md`, `docs/LIMITATIONS.md`.

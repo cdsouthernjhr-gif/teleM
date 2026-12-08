@@ -56,6 +56,10 @@ jobs:
           "$AAPT" dump badging dist/SMART_IPTV_MULTIPLAYER.apk | grep -E "^(package|sdkVersion|targetSdkVersion|leanback-launchable)"
           "$AAPT" dump badging dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "sdkVersion:'23'"
           "$AAPT" dump badging dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "leanback-launchable-activity"
+          # Live-caption engine (whisper.cpp) for ARM phones and TV boxes
+          unzip -l dist/SMART_IPTV_MULTIPLAYER.apk | grep -E "lib/(arm64-v8a|armeabi-v7a)/(libcaption|libggml)" 
+          unzip -l dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "lib/arm64-v8a/libggml-cpu-android_armv8.0_1.so"
+          unzip -l dist/SMART_IPTV_MULTIPLAYER.apk | grep -q "lib/armeabi-v7a/libcaption.so"
 
       - uses: actions/upload-artifact@v4
         with:
