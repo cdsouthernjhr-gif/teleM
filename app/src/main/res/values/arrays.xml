@@ -14,4 +14,10 @@
     <string-array name="timeout_values"><item>10</item><item>20</item><item>30</item><item>60</item></string-array>
     <string-array name="theme_labels"><item>Premium dark</item><item>True black (OLED)</item></string-array>
     <string-array name="theme_values"><item>dark</item><item>black</item></string-array>
+    <string-array name="cc_model_labels"><item>Fast (tiny, 31 MB)</item><item>Balanced (base, 57 MB)</item><item>Accurate (small, 182 MB)</item></string-array>
+    <string-array name="cc_model_values"><item>tiny</item><item>base</item><item>small</item></string-array>
+    <string-array name="cc_lang_labels"><item>Detect automatically</item><item>Bahasa Melayu</item><item>English</item><item>Bahasa Indonesia</item><item>Chinese</item><item>Tamil</item></string-array>
+    <string-array name="cc_lang_values"><item>auto</item><item>ms</item><item>en</item><item>id</item><item>zh</item><item>ta</item></string-array>
+    <string-array name="cc_size_labels"><item>Small</item><item>Normal</item><item>Large</item></string-array>
+    <string-array name="cc_size_values"><item>small</item><item>normal</item><item>large</item></string-array>
 </resources>

@@ -30,3 +30,16 @@
 - Up to 6 streams are checked in parallel, reading at most a few hundred KB each. A large Xtream playlist (thousands of channels) takes several minutes and runs as a foreground job with a progress notification that can be cancelled.
 - "Hide offline channels" hides only OFFLINE; blocked, timeout and DRM channels stay visible because they may play on another network or device.
 - Codec errors on the device are not recorded as offline (the stream itself works).
+
+## Live captions (CC)
+
+Experimental, generated on the device from the audio. Details in [CAPTIONS.md](CAPTIONS.md).
+
+| Limitation | Fallback |
+|---|---|
+| Text appears 3–10 s after the speech | The last two lines stay on screen so split sentences can still be read |
+| Mistakes with music, noise, overlapping voices, dialects. The *tiny* model is weak in Malay | Choose *base* or *small* in Settings → Captions |
+| Slow CPUs (older TV boxes) may not keep up | Old audio is skipped so captions stay current, and a note suggests a smaller model |
+| Malay translation (ML Kit) may need Google Play services | Captions are shown in the original language with a note |
+| No captions with encoded audio pass-through (AC-3/E-AC-3 to an amplifier) or on x86 devices | Playback is unaffected |
+| Not yet tested on a real phone or TV box (only in the build container) | Report the speed/accuracy you see; the model can be changed at any time |

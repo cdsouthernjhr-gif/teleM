@@ -13,6 +13,7 @@ It plays playlists you are authorised to use, plus a built-in list of tested fre
 | EPG | XMLTV (also `.gz`) and JSON, remote URL or local file, auto-refresh, search, reminders, catch-up |
 | DRM | Official MediaDrm/Media3 only (Widevine, PlayReady, ClearKey via a licence server). Device and manifest compatibility report |
 | Channel check | Online/offline status for every live channel and radio station, in the built-in list **and** user playlists. Coloured dot per channel (Live TV, Radio, Favorites), per-playlist summary, "Check channels" / "Check all", optional daily check, optional hiding of offline channels. A real check, not HTTP 200: HLS must load the newest segment, audio/TS must deliver data. Real playback also updates the status |
+| Captions (CC) | Experimental live captions for every channel, made on the device from the audio with whisper.cpp: original language, English, or Bahasa Melayu (ML Kit translation). One-time model download 31–182 MB. See [docs/CAPTIONS.md](docs/CAPTIONS.md) |
 | TV | D-pad focus, ▲▼/CH± zapping, number entry, Leanback launcher banner |
 
 ## Build
@@ -33,6 +34,7 @@ GitHub Actions builds `SMART_IPTV_MULTIPLAYER.apk` on every push, and **Actions 
 | [docs/ROADMAP.md](docs/ROADMAP.md) | The 10 development phases and their status |
 | [docs/DEPENDENCY_REPORT.md](docs/DEPENDENCY_REPORT.md) | Environment audit and API 23 dependency compatibility |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Device compatibility matrix (API level vs hardware) |
+| [docs/CAPTIONS.md](docs/CAPTIONS.md) | Live captions: how they work, models, what was tested |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations and the fallback for each |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Architecture, modules, adding parsers, DB migrations, tests |
 | [docs/DATABASE.md](docs/DATABASE.md) | Managing the built-in channel list (`database/`) |

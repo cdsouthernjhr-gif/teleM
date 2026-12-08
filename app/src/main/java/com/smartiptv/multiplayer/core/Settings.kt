@@ -36,6 +36,20 @@ class Settings(context: Context) {
     val hideOffline get() = bool(K_HIDE_OFFLINE, false)
     /** Daily background online/offline check (unmetered network, battery not low). */
     val healthDaily get() = bool(K_HEALTH_DAILY, false)
+    /** Live captions: off | original | en | ms (last choice in the player). */
+    var captionMode: String
+        get() = str(K_CAPTION_MODE, "off")
+        set(v) { prefs.edit().putString(K_CAPTION_MODE, v).apply() }
+    /** Whisper model: tiny | base | small */
+    var captionModel: String
+        get() = str(K_CAPTION_MODEL, "base")
+        set(v) { prefs.edit().putString(K_CAPTION_MODEL, v).apply() }
+    /** Spoken language hint: auto | ms | en | id | zh | ta */
+    val captionAudioLang get() = str(K_CAPTION_LANG, "auto")
+    /** small | normal | large */
+    val captionTextSize get() = str(K_CAPTION_SIZE, "normal")
+    /** Leaves one core for video decoding and the UI. */
+    val captionThreads get() = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 4)
 
     companion object {
         const val K_DEFAULT_PLAYLIST = "default_playlist"
@@ -55,5 +69,9 @@ class Settings(context: Context) {
         const val K_DIAG = "diagnostic_logs"
         const val K_HIDE_OFFLINE = "hide_offline"
         const val K_HEALTH_DAILY = "health_daily"
+        const val K_CAPTION_MODE = "caption_mode"
+        const val K_CAPTION_MODEL = "caption_model"
+        const val K_CAPTION_LANG = "caption_audio_lang"
+        const val K_CAPTION_SIZE = "caption_text_size"
     }
 }

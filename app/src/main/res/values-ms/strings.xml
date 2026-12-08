@@ -136,4 +136,31 @@
     <string name="st_unknown">Tidak dapat disahkan</string>
     <string name="st_never">Belum disemak</string>
     <string name="hide_offline_on">Saluran offline disembunyikan (Tetapan)</string>
+    <string name="cc">CC</string>
+    <string name="captions">Sari kata (CC)</string>
+    <string name="cc_off">Tutup</string>
+    <string name="cc_original">Bahasa asal</string>
+    <string name="cc_english">English</string>
+    <string name="cc_malay">Bahasa Melayu</string>
+    <string name="cc_experimental">Sari kata langsung dijana dalam peranti ini daripada audio (eksperimen). Ia muncul beberapa saat lewat dan mungkin ada kesilapan, terutama ketika muzik atau bunyi bising.</string>
+    <string name="cc_loading">CC · memuatkan model…</string>
+    <string name="cc_listening">CC · mendengar…</string>
+    <string name="cc_need_model">CC · model suara belum dimuat turun</string>
+    <string name="cc_unavailable">Sari kata tidak disokong pada peranti ini</string>
+    <string name="cc_error">CC · model suara gagal dimuatkan</string>
+    <string name="cc_slow">⚠ Peranti ini lebih perlahan daripada masa nyata - pilih model lebih kecil di Tetapan</string>
+    <string name="cc_no_translation" formatted="true">Terjemahan BM tidak tersedia - dipaparkan dalam bahasa asal (%s)</string>
+    <string name="cc_music">♪ muzik</string>
+    <string name="cc_downloading" formatted="true">CC · memuat turun model suara %1$d%%</string>
+    <string name="cc_download_failed" formatted="true">Muat turun model gagal: %s</string>
+    <string name="cc_download_done">Model suara sedia</string>
+    <string name="cc_pick_model">Muat turun model suara</string>
+    <string name="cc_model_tiny" formatted="true">Pantas · %d MB · TV box lama (kurang tepat, terutama BM)</string>
+    <string name="cc_model_base" formatted="true">Seimbang · %d MB · disyorkan</string>
+    <string name="cc_model_small" formatted="true">Tepat · %d MB · telefon berkuasa sahaja</string>
+    <string name="download">Muat turun</string>
+    <string name="cc_models">Model suara</string>
+    <string name="cc_installed">dipasang</string>
+    <string name="cc_delete_model" formatted="true">Padam %s?</string>
+    <string name="cc_wait_download">Satu model sedang dimuat turun</string>
 </resources>

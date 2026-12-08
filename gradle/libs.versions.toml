@@ -29,6 +29,7 @@ androidxTestCore = "1.6.1"
 androidxJunit = "1.2.1"
 
 [libraries]
+mlkit-translate = { module = "com.google.mlkit:translate", version = "17.0.3" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activity" }

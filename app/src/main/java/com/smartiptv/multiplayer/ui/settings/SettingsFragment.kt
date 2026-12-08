@@ -10,6 +10,7 @@ import androidx.preference.PreferenceFragmentCompat
 import com.smartiptv.multiplayer.BuildConfig
 import com.smartiptv.multiplayer.R
 import com.smartiptv.multiplayer.ServiceLocator
+import com.smartiptv.multiplayer.caption.CaptionModel
 import com.smartiptv.multiplayer.core.DiagLog
 import com.smartiptv.multiplayer.core.Http
 import com.smartiptv.multiplayer.core.Settings
@@ -31,6 +32,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
         click("epg_now") { Scheduler.refreshEpgNow(requireContext()); requireContext().toast(getString(R.string.working)) }
         click("health_now") { Scheduler.checkHealth(requireContext(), 0); requireContext().toast(getString(R.string.health_checking)) }
+        click("caption_models") { manageModels() }
         click("drm_report") { startActivity(Intent(requireContext(), DrmReportActivity::class.java)) }
         click("view_logs") {
             AlertDialog.Builder(requireContext()).setTitle(R.string.diagnostics)
@@ -46,6 +48,29 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     "Engine: AndroidX Media3 ExoPlayer · minimum Android 6.0 (API 23)."
             ).setPositiveButton(R.string.ok, null).show()
         }
+    }
+
+    /** Lists the speech models for live captions: tap one to download it or delete it. */
+    private fun manageModels() {
+        val models = ServiceLocator.captionModels
+        val all = CaptionModel.entries
+        val labels = all.map { m ->
+            "${m.id} · ${m.sizeMb} MB" + if (models.isInstalled(m)) " · ✓ ${getString(R.string.cc_installed)}" else ""
+        }.toTypedArray()
+        AlertDialog.Builder(requireContext()).setTitle(R.string.cc_models).setItems(labels) { _, w ->
+            val m = all[w]
+            if (models.isInstalled(m)) {
+                AlertDialog.Builder(requireContext()).setMessage(getString(R.string.cc_delete_model, "${m.id} (${m.sizeMb} MB)"))
+                    .setPositiveButton(R.string.delete) { _, _ -> ServiceLocator.captions.stop(); models.delete(m) }
+                    .setNegativeButton(R.string.cancel, null).show()
+            } else if (models.isDownloading) {
+                requireContext().toast(getString(R.string.cc_wait_download))
+            } else {
+                models.start(m)
+                ServiceLocator.settings.captionModel = m.id
+                requireContext().toast(getString(R.string.cc_downloading, 0))
+            }
+        }.setNegativeButton(R.string.ok, null).show()
     }
 
     private fun click(key: String, block: () -> Unit) {

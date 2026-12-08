@@ -30,6 +30,16 @@
         <SwitchPreferenceCompat android:key="zap_wrap" android:title="Channel zapping wraps around" android:defaultValue="true" app:iconSpaceReserved="false" />
         <SwitchPreferenceCompat android:key="zap_number_entry" android:title="Channel number entry with remote digits" android:defaultValue="true" app:iconSpaceReserved="false" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="@string/captions" app:iconSpaceReserved="false">
+        <Preference android:key="caption_info" android:summary="@string/cc_experimental" android:selectable="false" app:iconSpaceReserved="false" />
+        <ListPreference android:key="caption_model" android:title="Speech model / Model suara" android:defaultValue="base"
+            android:entries="@array/cc_model_labels" android:entryValues="@array/cc_model_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="caption_audio_lang" android:title="Spoken language / Bahasa pertuturan" android:defaultValue="auto"
+            android:entries="@array/cc_lang_labels" android:entryValues="@array/cc_lang_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference android:key="caption_text_size" android:title="Caption text size / Saiz teks" android:defaultValue="normal"
+            android:entries="@array/cc_size_labels" android:entryValues="@array/cc_size_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <Preference android:key="caption_models" android:title="@string/cc_models" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
     <PreferenceCategory android:title="Network &amp; interface" app:iconSpaceReserved="false">
         <ListPreference android:key="network_timeout" android:title="Network timeout" android:defaultValue="20"
             android:entries="@array/timeout_labels" android:entryValues="@array/timeout_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
