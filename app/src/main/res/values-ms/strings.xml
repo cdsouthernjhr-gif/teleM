@@ -163,4 +163,6 @@
     <string name="cc_installed">dipasang</string>
     <string name="cc_delete_model" formatted="true">Padam %s?</string>
     <string name="cc_wait_download">Satu model sedang dimuat turun</string>
+    <string name="cc_pack_title">Pek terjemahan English → BM</string>
+    <string name="cc_pack_msg" formatted="true">Sari kata BM untuk pertuturan English (dan bahasa lain) diterjemah dalam telefon ini oleh model yang dilatih dengan teks English–Melayu Malaysia (T5, %d MB, dimuat turun sekali). Muat turun sekarang?</string>
 </resources>

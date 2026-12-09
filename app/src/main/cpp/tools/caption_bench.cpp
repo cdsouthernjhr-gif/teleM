@@ -9,7 +9,7 @@
 #include "caption_core.h"
 
 int main(int argc, char ** argv) {
-    if (argc < 3) { fprintf(stderr, "usage: %s model.bin audio.wav [lang=auto] [translate=0] [chunk_s=8] [threads=4] [fast=1]\n", argv[0]); return 1; }
+    if (argc < 3) { fprintf(stderr, "usage: %s model.bin audio.wav [lang=auto] [translate=0] [chunk_s=8] [threads=4] [fast=1] [vad.bin]\n", argv[0]); return 1; }
     const char * lang = argc > 3 ? argv[3] : "auto";
     int translate = argc > 4 ? atoi(argv[4]) : 0;
     int chunk = (argc > 5 ? atoi(argv[5]) : 8) * 16000;
@@ -22,7 +22,7 @@ int main(int argc, char ** argv) {
     short s;
     while (fread(&s, 2, 1, f) == 1) pcm.push_back(s / 32768.0f);
     fclose(f);
-    cc_ctx * c = cc_init(argv[1], nullptr);
+    cc_ctx * c = cc_init(argv[1], nullptr, argc > 8 ? argv[8] : nullptr);
     if (!c) { fprintf(stderr, "model load failed\n"); return 3; }
     double total = 0;
     for (size_t off = 0; off + 16000 <= pcm.size(); off += chunk) {

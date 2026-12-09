@@ -8,8 +8,13 @@ extern "C" {
 
 typedef struct cc_ctx cc_ctx;
 
-/** Loads CPU backends from [backend_dir] (when built with dynamic backends) and the model. NULL on failure. */
-cc_ctx * cc_init(const char * model_path, const char * backend_dir);
+/**
+ * Loads CPU backends from [backend_dir] (when built with dynamic backends) and the model.
+ * [vad_path] (may be NULL/empty): Silero VAD model; when given, only detected speech is sent
+ * to Whisper, which keeps music and sound effects from turning into invented text.
+ * NULL on failure.
+ */
+cc_ctx * cc_init(const char * model_path, const char * backend_dir, const char * vad_path);
 
 /**
  * Transcribes (translate=0) or translates to English (translate=1) one chunk of 16 kHz mono

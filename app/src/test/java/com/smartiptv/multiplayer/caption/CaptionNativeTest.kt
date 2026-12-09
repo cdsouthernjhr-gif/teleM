@@ -25,7 +25,7 @@ class CaptionNativeTest {
             val engine = CaptionEngine(
                 config = { CaptionConfig(model, "auto", 4) },
                 openTranscriber = { f ->
-                    val h = WhisperNative.nativeInit(f.absolutePath, "")
+                    val h = WhisperNative.nativeInit(f.absolutePath, "", System.getProperty("caption.vad") ?: "")
                     object : Transcriber {
                         override fun transcribe(pcm: FloatArray, lang: String, translate: Boolean, threads: Int) =
                             WhisperNative.nativeTranscribe(h, pcm, lang, translate, threads, true)?.let(WhisperNative::parse)
@@ -34,8 +34,8 @@ class CaptionNativeTest {
                     }
                 },
                 translator = object : CaptionTranslator {
-                    override fun supports(lang: String) = false
-                    override suspend fun translate(text: String, from: String, to: String): String? = null
+                    override fun ready() = false
+                    override fun toMalay(english: String): String? = null
                     override fun close() {}
                 },
                 unavailableReason = { null },

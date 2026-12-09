@@ -145,8 +145,8 @@ class CaptionEngineTest {
         override fun close() { calls += "close" }
     }
     private val translator = object : CaptionTranslator {
-        override fun supports(lang: String) = true
-        override suspend fun translate(text: String, from: String, to: String): String? { calls += "translate $from>$to"; return translation }
+        override fun ready() = true
+        override fun toMalay(english: String): String? { calls += "translate $english"; return translation }
         override fun close() {}
     }
 
@@ -191,7 +191,7 @@ class CaptionEngineTest {
         val u = waitFor(e) { it.text.isNotEmpty() }
         assertEquals("Selamat malam, inilah berita.", u.text)
         assertTrue(u.translated)
-        assertTrue(calls.contains("translate en>ms"))
+        assertTrue(calls.toString(), calls.contains("translate Good evening, here is the news."))
         e.setMode(CaptionMode.OFF)
     }
 

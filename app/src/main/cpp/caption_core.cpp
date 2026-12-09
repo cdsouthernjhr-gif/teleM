@@ -12,6 +12,7 @@ struct cc_ctx {
     whisper_context * w = nullptr;
     std::atomic<bool> abort{false};
     std::string lang;
+    std::string vad;
 };
 
 static void cc_quiet_log(ggml_log_level, const char *, void *) {}
@@ -20,7 +21,7 @@ static bool cc_should_abort(void * user) {
     return static_cast<cc_ctx *>(user)->abort.load();
 }
 
-cc_ctx * cc_init(const char * model_path, const char * backend_dir) {
+cc_ctx * cc_init(const char * model_path, const char * backend_dir, const char * vad_path) {
     static std::once_flag once;
     std::call_once(once, [backend_dir]() {
         whisper_log_set(cc_quiet_log, nullptr);
@@ -40,6 +41,7 @@ cc_ctx * cc_init(const char * model_path, const char * backend_dir) {
     if (!w) return nullptr;
     auto * c = new cc_ctx();
     c->w = w;
+    if (vad_path && *vad_path) c->vad = vad_path;
     return c;
 }
 
@@ -68,6 +70,13 @@ int cc_transcribe(cc_ctx * c, const float * pcm, int n, const char * lang, int t
         // (50 frames per second plus a margin) makes short chunks several times cheaper.
         int ctx = n / 320 + 128;
         p.audio_ctx = ctx < 1500 ? ctx : 0;
+    }
+    if (!c->vad.empty()) {
+        p.vad = true;
+        p.vad_model_path = c->vad.c_str();
+        p.vad_params = whisper_vad_default_params();
+        p.vad_params.min_silence_duration_ms = 300;
+        p.vad_params.speech_pad_ms = 200;
     }
     p.abort_callback = cc_should_abort;
     p.abort_callback_user_data = c;

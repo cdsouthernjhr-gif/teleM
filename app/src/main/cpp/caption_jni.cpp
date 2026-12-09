@@ -34,8 +34,8 @@ static jstring utf8(JNIEnv * env, const char * s) {
 
 extern "C" {
 
-JNIEXPORT jlong JNICALL JNI_FN(nativeInit)(JNIEnv * env, jclass, jstring model, jstring libDir) {
-    return (jlong) cc_init(str(env, model).c_str(), str(env, libDir).c_str());
+JNIEXPORT jlong JNICALL JNI_FN(nativeInit)(JNIEnv * env, jclass, jstring model, jstring libDir, jstring vad) {
+    return (jlong) cc_init(str(env, model).c_str(), str(env, libDir).c_str(), str(env, vad).c_str());
 }
 
 /** Returns [language, "noSpeechProb\ttext", ...] or null on failure/abort. */
