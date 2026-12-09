@@ -1,0 +1,29 @@
+name: Publish caption models
+
+# Runs when this data branch is pushed: checks the files and attaches them to the
+# caption-models-1 release, which the app downloads them from.
+on:
+  push:
+    branches: ["claude/caption-models"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sha256sum -c SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: caption-models-1
+          target_commitish: ${{ github.sha }}
+          name: Caption translation models 1
+          body_path: RELEASE.md
+          prerelease: true
+          make_latest: false
+          files: |
+            t5-ms-encoder-int8.onnx
+            t5-ms-decoder-int8.onnx
+            t5-ms-vocab.tsv
