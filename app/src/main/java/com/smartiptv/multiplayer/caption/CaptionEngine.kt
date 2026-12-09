@@ -42,8 +42,8 @@ data class CaptionConfig(val model: File?, val audioLang: String = "auto", val t
 /**
  * Live captions: the player's audio (via [tap]) is cut into 4-9 s chunks at pauses, Whisper
  * turns each chunk into text on the device, and the text is shown as it was spoken, in
- * English (Whisper's own translation) or in Malay (ML Kit translation when the speech is in
- * another language). Text appears a few seconds after the speech; nothing leaves the device
+ * English (Whisper's own translation) or in Malay (on-device T5 English→Malay translation,
+ * whole sentences at a time, when the speech is in another language). Text appears a few seconds after the speech; nothing leaves the device
  * except the one-time model and language-pack downloads.
  */
 class CaptionEngine(
@@ -97,10 +97,28 @@ class CaptionEngine(
     fun reset() {
         ring.clear()
         lock.reset()
+        assembler.clear()
         _ui.value = _ui.value.copy(text = "", lang = "", note = CaptionNote.NONE, translated = false)
     }
 
     private fun publish(f: CaptionUi.() -> CaptionUi) { _ui.value = _ui.value.f() }
+
+    private val assembler = SentenceAssembler()
+    private var sourceLang = ""
+
+    private fun flushMalay(m: CaptionMode) { if (m == CaptionMode.MALAY) showMalay(assembler.flush(clock(), force = true), _ui.value.note) }
+
+    /** Translates finished English sentences into Malay and shows them. */
+    private fun showMalay(english: String, note: CaptionNote) {
+        if (english.isEmpty() || mode != CaptionMode.MALAY) return
+        val ms = if (translator.ready()) translator.toMalay(english) else null
+        if (mode != CaptionMode.MALAY) return
+        if (ms.isNullOrBlank()) {
+            publish { copy(status = CaptionStatus.LISTENING, text = english, lang = sourceLang, translated = false, note = CaptionNote.NO_TRANSLATION, at = clock()) }
+        } else {
+            publish { copy(status = CaptionStatus.LISTENING, text = ms, lang = sourceLang, translated = true, note = note, at = clock()) }
+        }
+    }
 
     private suspend fun CoroutineScope.run() {
         unavailableReason()?.let { r -> publish { copy(status = CaptionStatus.UNAVAILABLE, detail = r) }; return }
@@ -124,38 +142,52 @@ class CaptionEngine(
                 }
                 val head = ring.peek(9 * CAPTION_RATE)
                 val cut = Pcm.cutPoint(head)
-                if (cut == 0) { delay(idleWaitMs); continue }
+                if (cut == 0) {
+                    if (assembler.hasPending) showMalay(assembler.flush(clock()), _ui.value.note)
+                    delay(idleWaitMs); continue
+                }
                 ring.drop(cut)
                 val chunk = if (cut == head.size) head else head.copyOf(cut)
                 if (Pcm.rms(chunk) < Pcm.SILENCE_RMS) continue
                 val m = mode
                 val fixed = cfg.audioLang.takeIf { it.isNotBlank() && it != "auto" }
                 val lang = fixed ?: lock.next()
+                // Malay captions of speech that is neither Malay nor English: let Whisper put it
+                // into English first, then translate English → Malay.
+                val viaEnglish = m == CaptionMode.MALAY && lang != "auto" && lang != "ms" && lang != "en"
                 val t0 = clock()
-                val r = t.transcribe(chunk, lang, m == CaptionMode.ENGLISH, cfg.threads) ?: continue
+                var r = t.transcribe(chunk, lang, m == CaptionMode.ENGLISH || viaEnglish, cfg.threads) ?: continue
                 val rtf = (clock() - t0).toFloat() / (cut * 1000f / CAPTION_RATE)
                 slow = if (rtf > 1f) slow + 1 else 0
+                if (r.segments.isEmpty()) { flushMalay(m); continue } // no speech found (VAD)
                 if (fixed == null) lock.onResult(r.lang)
                 if (!isActive || mode != m) continue
                 if (CaptionText.isMusicOnly(r)) {
+                    flushMalay(m)
                     publish { copy(text = "♪", lang = r.lang, translated = false, note = CaptionNote.MUSIC, at = clock()) }
                     continue
                 }
-                var text = CaptionText.render(r)
-                if (text.isEmpty()) continue
-                var translated = m == CaptionMode.ENGLISH && r.lang.isNotEmpty() && r.lang != "en"
-                var note = if (slow >= 3) CaptionNote.SLOW else CaptionNote.NONE
-                if (m == CaptionMode.MALAY && r.lang.isNotEmpty() && r.lang != "ms") {
-                    val x = if (translator.supports(r.lang)) translator.translate(text, r.lang, "ms") else null
-                    if (x != null) { text = x; translated = true } else note = CaptionNote.NO_TRANSLATION
+                if (m == CaptionMode.MALAY && !viaEnglish && r.lang.isNotEmpty() && r.lang != "ms" && r.lang != "en") {
+                    r = t.transcribe(chunk, r.lang, true, cfg.threads)?.copy(lang = r.lang) ?: continue
                 }
+                val text = CaptionText.render(r)
+                if (text.isEmpty()) continue
+                val note = if (slow >= 3) CaptionNote.SLOW else CaptionNote.NONE
+                if (m == CaptionMode.MALAY && r.lang.isNotEmpty() && r.lang != "ms") {
+                    sourceLang = r.lang
+                    showMalay(assembler.add(text, clock()), note)
+                    continue
+                }
+                val translated = m == CaptionMode.ENGLISH && r.lang.isNotEmpty() && r.lang != "en"
                 if (!isActive || mode != m) continue
                 publish { copy(status = CaptionStatus.LISTENING, text = text, lang = r.lang, translated = translated, note = note, at = clock()) }
             }
         } finally {
             tap.enabled = false
             transcriber = null
+            assembler.clear()
             t.close()
+            translator.close() // frees the translation model's memory until captions start again
         }
     }
 

@@ -16,6 +16,7 @@ import com.smartiptv.multiplayer.caption.CaptionNote
 import com.smartiptv.multiplayer.caption.CaptionStatus
 import com.smartiptv.multiplayer.caption.CaptionUi
 import com.smartiptv.multiplayer.caption.ModelDownload
+import com.smartiptv.multiplayer.caption.TranslationPack
 import com.smartiptv.multiplayer.caption.WhisperNative
 import com.smartiptv.multiplayer.databinding.ActivityPlayerBinding
 import com.smartiptv.multiplayer.ui.common.toast
@@ -57,7 +58,7 @@ class CaptionController(private val a: AppCompatActivity, private val b: Activit
                         val was = download
                         download = d
                         if (d != null && d.finished && was?.finished == false) {
-                            if (d.error == null) { a.toast(a.getString(R.string.cc_download_done)); engine.stop(); engine.start() }
+                            if (d.error == null) { a.toast(a.getString(R.string.cc_download_done)); engine.stop(); engine.start(); ensurePack() }
                             else a.toast(a.getString(R.string.cc_download_failed, d.error))
                         }
                         render()
@@ -103,6 +104,16 @@ class CaptionController(private val a: AppCompatActivity, private val b: Activit
         settings.captionMode = m.id
         engine.setMode(m)
         if (m != CaptionMode.OFF && models.installed().isEmpty() && !models.isDownloading) pickModel()
+        else ensurePack()
+    }
+
+    /** Malay captions need the English → Malay translation pack (asked once, after the speech model). */
+    private fun ensurePack() {
+        if (engine.mode != CaptionMode.MALAY || models.isInstalled(TranslationPack) || models.isDownloading) return
+        AlertDialog.Builder(a).setTitle(R.string.cc_pack_title)
+            .setMessage(a.getString(R.string.cc_pack_msg, TranslationPack.sizeMb))
+            .setPositiveButton(R.string.download) { _, _ -> models.start(TranslationPack) }
+            .setNegativeButton(R.string.cancel, null).show()
     }
 
     private fun pickModel() {

@@ -164,4 +164,6 @@
     <string name="cc_installed">installed</string>
     <string name="cc_delete_model" formatted="true">Delete %s?</string>
     <string name="cc_wait_download">A model is already downloading</string>
+    <string name="cc_pack_title">English → Malay translation pack</string>
+    <string name="cc_pack_msg" formatted="true">Malay captions of English (and other) speech are translated on this phone by a model trained on Malaysian English–Malay text (T5, %d MB, downloaded once). Download it now?</string>
 </resources>

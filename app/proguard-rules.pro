@@ -11,3 +11,7 @@
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
+
+# ONNX Runtime (caption translation): its JNI code creates these classes and reads their
+# fields by name, and the AAR ships no keep rules of its own.
+-keep class ai.onnxruntime.** { *; }

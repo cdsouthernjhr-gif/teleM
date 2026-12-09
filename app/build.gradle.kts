@@ -26,8 +26,8 @@ android {
         applicationId = "com.smartiptv.multiplayer"
         minSdk = 23 // Android 6.0
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.2.0"
+        versionCode = 5
+        versionName = "2.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         // Live captions (whisper.cpp): ARM phones and TV boxes. On other CPUs the app still
@@ -89,7 +89,7 @@ android {
         // Optional end-to-end caption test with the real whisper.cpp (host build) and a model:
         // ./gradlew testDebugUnitTest -Pcaption.lib=<dir with libcaption.so> -Pcaption.model=<ggml.bin> -Pcaption.audio=<dir of 16 kHz WAVs>
         unitTests.all { t ->
-            listOf("caption.model", "caption.audio").forEach { k -> project.findProperty(k)?.let { t.systemProperty(k, it) } }
+            listOf("caption.model", "caption.audio", "caption.vad", "caption.pack").forEach { k -> project.findProperty(k)?.let { t.systemProperty(k, it) } }
             project.findProperty("caption.lib")?.let { t.systemProperty("java.library.path", it) }
         }
     }
@@ -139,9 +139,10 @@ dependencies {
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.okhttp)
     implementation(libs.coil)
-    implementation(libs.mlkit.translate)
+    implementation(libs.onnxruntime.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.onnxruntime.jvm) // desktop build of the same API: runs T5Translator in unit tests
     testImplementation(libs.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.robolectric)

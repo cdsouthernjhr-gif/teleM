@@ -11,6 +11,8 @@ import com.smartiptv.multiplayer.BuildConfig
 import com.smartiptv.multiplayer.R
 import com.smartiptv.multiplayer.ServiceLocator
 import com.smartiptv.multiplayer.caption.CaptionModel
+import com.smartiptv.multiplayer.caption.Downloadable
+import com.smartiptv.multiplayer.caption.TranslationPack
 import com.smartiptv.multiplayer.core.DiagLog
 import com.smartiptv.multiplayer.core.Http
 import com.smartiptv.multiplayer.core.Settings
@@ -53,9 +55,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     /** Lists the speech models for live captions: tap one to download it or delete it. */
     private fun manageModels() {
         val models = ServiceLocator.captionModels
-        val all = CaptionModel.entries
+        val all: List<Downloadable> = CaptionModel.entries + TranslationPack
         val labels = all.map { m ->
-            "${m.id} · ${m.sizeMb} MB" + if (models.isInstalled(m)) " · ✓ ${getString(R.string.cc_installed)}" else ""
+            val name = if (m == TranslationPack) getString(R.string.cc_pack_title) else "Whisper ${m.id}"
+            "$name · ${m.sizeMb} MB" + if (models.isInstalled(m)) " · ✓ ${getString(R.string.cc_installed)}" else ""
         }.toTypedArray()
         AlertDialog.Builder(requireContext()).setTitle(R.string.cc_models).setItems(labels) { _, w ->
             val m = all[w]
@@ -67,7 +70,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 requireContext().toast(getString(R.string.cc_wait_download))
             } else {
                 models.start(m)
-                ServiceLocator.settings.captionModel = m.id
+                if (m is CaptionModel) ServiceLocator.settings.captionModel = m.id
                 requireContext().toast(getString(R.string.cc_downloading, 0))
             }
         }.setNegativeButton(R.string.ok, null).show()

@@ -5,7 +5,9 @@ import com.smartiptv.multiplayer.caption.CaptionConfig
 import com.smartiptv.multiplayer.caption.CaptionEngine
 import com.smartiptv.multiplayer.caption.CaptionModel
 import com.smartiptv.multiplayer.caption.CaptionModels
-import com.smartiptv.multiplayer.caption.MlKitTranslator
+import com.smartiptv.multiplayer.caption.T5Translator
+import com.smartiptv.multiplayer.caption.TranslationPack
+import com.smartiptv.multiplayer.caption.TranslatorFiles
 import com.smartiptv.multiplayer.caption.WhisperNative
 import com.smartiptv.multiplayer.core.SecureStore
 import com.smartiptv.multiplayer.core.Settings
@@ -45,7 +47,11 @@ object ServiceLocator {
                 CaptionConfig(model?.let(captionModels::file), settings.captionAudioLang, settings.captionThreads)
             },
             openTranscriber = { f -> WhisperNative.open(app, f) },
-            translator = MlKitTranslator(),
+            translator = T5Translator({
+                if (!captionModels.isInstalled(TranslationPack)) null
+                else TranslatorFiles(captionModels.file(TranslationPack.ENCODER), captionModels.file(TranslationPack.DECODER),
+                    captionModels.file(TranslationPack.VOCAB))
+            }),
         )
     }
     val health: HealthRepository by lazy { HealthRepository(db, resolver) }

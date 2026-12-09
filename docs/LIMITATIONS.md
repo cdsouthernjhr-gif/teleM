@@ -40,6 +40,6 @@ Experimental, generated on the device from the audio. Details in [CAPTIONS.md](C
 | Text appears 3–10 s after the speech | The last two lines stay on screen so split sentences can still be read |
 | Mistakes with music, noise, overlapping voices, dialects. The *tiny* model is weak in Malay | Choose *base* or *small* in Settings → Captions |
 | Slow CPUs (older TV boxes) may not keep up | Old audio is skipped so captions stay current, and a note suggests a smaller model |
-| Malay translation (ML Kit) may need Google Play services | Captions are shown in the original language with a note |
+| Malay translation is machine translation (T5-small): idioms and slang can come out literal or wrong, and Malay text appears a little later than English because whole sentences are translated | Choose English captions; without the 91 MB translation pack the English text is shown with a note |
 | No captions with encoded audio pass-through (AC-3/E-AC-3 to an amplifier) or on x86 devices | Playback is unaffected |
 | Not yet tested on a real phone or TV box (only in the build container) | Report the speed/accuracy you see; the model can be changed at any time |
